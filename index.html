@@ -521,7 +521,7 @@ html.rm .hbg .rays{animation:none}
 .mapzoom button{display:grid;place-items:center}.mapzoom #mzr{padding:0}.mapzoom svg.spin{animation:mzspin .7s cubic-bezier(.3,.7,.2,1)}@keyframes mzspin{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.mapzoom svg.spin{animation:none}}
 #lote .capm{display:none}
-@media(max-width:860px){#lote .capd{display:none}#lote .capm{display:flex;color:var(--choc);text-shadow:0 1px 8px rgba(255,255,255,.7)}#lote .ph img{object-position:50% 38%}}
+@media(max-width:860px){#lote .capd{display:none}#lote .capm{display:none}#lote .ph img{object-position:50% 38%}}
 </style>
 </head>
 <body>
@@ -631,7 +631,7 @@ html.rm .hbg .rays{animation:none}
   <div class="st">
     <div class="l l1" data-en="Small batches.">Pequeños lotes.</div>
     <div class="l l2" data-en="100% natural.">100% natural.</div>
-    <div class="ph"><picture><source media="(max-width:860px)" srcset="img/lote-movil.webp?v=2"><img id="loteimg" src="img/hero.webp" alt="Dos barquillas de gelato Chicha y ZambaFrost junto a sus vasitos Pastelato" width="1280" height="720" loading="lazy"></picture></div>
+    <div class="ph"><picture><source media="(max-width:860px)" srcset="img/lote-movil.webp?v=3"><img id="loteimg" src="img/hero.webp" alt="Dos barquillas de gelato Chicha y ZambaFrost junto a sus vasitos Pastelato" width="1280" height="720" loading="lazy"></picture></div>
     <div class="cap capd"><span>Chicha · ZambaFrost</span><span data-en="Served in a cone">Servido en barquilla</span></div>
     <div class="cap capm"><span data-en="All five flavors">Los cinco sabores</span><span data-en="Shared at home">Compartidos en casa</span></div>
   </div>
@@ -1235,7 +1235,7 @@ function motion(p){
  if(true){
  /* the photo opens to full screen */
  const from=MOB()?'inset(31% 13% 31% 13% round 20px)':'inset(24% 31% 24% 31% round 26px)';
- if(innerWidth<861)$('#loteimg').alt=EN?'A family of four serving Pastelato gelato at home, with the five flavors open on the kitchen counter':'Una familia de cuatro sirviéndose gelato Pastelato en casa, con los cinco sabores abiertos sobre la encimera';
+ if(innerWidth<861)$('#loteimg').alt=EN?'A family of four building a gelato banana split at home, with the five Pastelato flavors open on the kitchen counter':'Una familia de cuatro preparando un banana split de gelato en casa, con los cinco sabores Pastelato abiertos sobre la encimera';
  const lt=G.timeline({scrollTrigger:{trigger:'#lote',start:'top top',end:'bottom bottom',scrub:.4}});
  lt.fromTo('#lote .ph',{clipPath:from},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:1,ease:'power1.inOut'},0)
    .fromTo('#lote .ph img',{scale:1.3},{scale:1,duration:1,ease:'none'},0)

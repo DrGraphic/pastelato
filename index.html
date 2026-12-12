@@ -54,8 +54,8 @@ section{position:relative}
 /* loader */
 #ld{position:fixed;inset:0;z-index:150;background:var(--red);color:var(--cream);display:grid;place-items:center}
 #ld .box{display:grid;justify-items:center;gap:18px}
-#pl{width:min(300px,62vw);--pl-ink:var(--cream);--pl-paper:var(--red)}
-#ld b{font:400 50px/1 var(--disp);font-variant-numeric:tabular-nums}
+#pl{width:min(150px,32vw);--pl-ink:var(--cream);--pl-paper:var(--red);margin-bottom:-4px}#ld img{width:min(260px,56vw);height:auto}
+#ld b{font:400 40px/1 var(--disp);font-variant-numeric:tabular-nums}
 .rm #ld{display:none}
 
 /* header */
@@ -546,7 +546,7 @@ html.rm .hbg .rays{animation:none}
 </head>
 <body>
 <a class="skip" href="#sabores">Saltar al contenido</a>
-<div id="ld" aria-hidden="true"><div class="box"><div id="pl"></div><b id="ldn">0</b></div></div>
+<div id="ld" aria-hidden="true"><div class="box"><div id="pl"></div><img src="img/logo.webp" alt="" width="720" height="155"><b><span id="ldn">0</span>%</b></div></div>
 <script src="js/pastelato-loader.js"></script>
 <script>try{window.PL=PastelatoLoader.mount(document.getElementById('pl'))}catch(e){}</script>
 <div id="wipe" aria-hidden="true"></div>

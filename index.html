@@ -719,7 +719,7 @@ $('#flv').innerHTML=FL.map((f,i)=>`<article class="fs" id="f-${f.id}" data-tone=
  <a class="btn cream" href="#tiendas" data-en="Where to buy">Dónde comprar</a></div>
  <div class="stage"><div class="tex"><img src="img/macro-${f.id}.webp" alt="Textura del gelato ${f.n}" ${i?'loading="lazy"':''}></div>
  <a class="fcup" href="#tiendas" data-r="${f.r}"><img src="img/cupc-${f.id}.webp" alt="Vasito ${f.n} de 100 g" width="676" height="610"></a>
- ${f.pint?`<div class="pk"><img src="img/pint-zamba.webp" alt="Pinta ZambaFrost de 16 fl oz" loading="lazy"><span data-en="Also in a 16 fl oz pint.">También en pinta de 16 fl oz.</span></div>`:''}</div>
+ </div>
  </div></article>`).join('')+`<div class="dots" id="dots">${FL.map((f,i)=>`<button aria-label="${f.n}" data-i="${i}"></button>`).join('')}</div>`;
 $('#tiles').innerHTML=FL.map((f,i)=>`<a class="tile" href="#sabores" data-go="${i}" data-cur="${f.n}" style="--bg:${f.bg}" aria-label="${f.n}"><img class="lg" src="img/flogo-${f.id}.webp" alt="" loading="lazy"><img class="cp" src="img/cupc-${f.id}.webp" alt="Vasito ${f.n}" loading="lazy"></a>`).join('');
 /* sprinkles along every 3D frame */

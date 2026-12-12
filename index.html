@@ -54,7 +54,7 @@ section{position:relative}
 /* loader */
 #ld{position:fixed;inset:0;z-index:150;background:var(--red);color:var(--cream);display:grid;place-items:center}
 #ld .box{display:grid;justify-items:center;gap:18px}
-#ld img{width:min(260px,56vw);height:auto}
+#pl{width:min(300px,62vw);--pl-ink:var(--cream);--pl-paper:var(--red)}
 #ld b{font:400 50px/1 var(--disp);font-variant-numeric:tabular-nums}
 .rm #ld{display:none}
 
@@ -546,7 +546,9 @@ html.rm .hbg .rays{animation:none}
 </head>
 <body>
 <a class="skip" href="#sabores">Saltar al contenido</a>
-<div id="ld" aria-hidden="true"><div class="box"><img src="img/logo.webp" alt="" width="720" height="155"><b id="ldn">0</b></div></div>
+<div id="ld" aria-hidden="true"><div class="box"><div id="pl"></div><b id="ldn">0</b></div></div>
+<script src="js/pastelato-loader.js"></script>
+<script>try{window.PL=PastelatoLoader.mount(document.getElementById('pl'))}catch(e){}</script>
 <div id="wipe" aria-hidden="true"></div>
 <div class="cur" id="cur" aria-hidden="true"><span></span></div>
 
@@ -1330,12 +1332,12 @@ function motion(p){
 }
 
 function intro(){
- const ld=$('#ld');if(RM){ld.remove();return}
- const n={v:0};const home=cur==='inicio';if(!home){G.timeline().to(n,{v:100,duration:.7,ease:'power2.inOut',onUpdate:()=>$('#ldn').textContent=Math.round(n.v)}).to(ld,{y:()=>-(innerHeight+140),duration:1,ease:'expo.inOut',onComplete:()=>ld.remove()},'+=.1');return}
+ const ld=$('#ld'),ldx=()=>{window.PL&&PL.stop();ld.remove()};if(RM){ldx();return}
+ const n={v:0};const home=cur==='inicio';if(!home){G.timeline().to(n,{v:100,duration:1.7,ease:'power1.inOut',onUpdate:()=>$('#ldn').textContent=Math.round(n.v)}).to(ld,{y:()=>-(innerHeight+140),duration:1,ease:'expo.inOut',onComplete:ldx},'+=.1');return}
  G.set('#inicio h1 .ln>span',{yPercent:115});G.set('#inicio .eyebrow,#inicio .txt p,#inicio .acts,.hint',{opacity:0,y:16});G.set('.cup img',{y:()=>-innerHeight*1.1});
  G.timeline()
-  .to(n,{v:100,duration:.9,ease:'power2.inOut',onUpdate:()=>$('#ldn').textContent=Math.round(n.v)})
-  .to(ld,{y:()=>-(innerHeight+140),duration:1,ease:'expo.inOut',onComplete:()=>ld.remove()},'+=.1')
+  .to(n,{v:100,duration:2,ease:'power1.inOut',onUpdate:()=>$('#ldn').textContent=Math.round(n.v)})
+  .to(ld,{y:()=>-(innerHeight+140),duration:1,ease:'expo.inOut',onComplete:ldx},'+=.1')
   .to('#inicio h1 .ln>span',{yPercent:0,duration:1.2,ease:'expo.out',stagger:.1},'-=.45')
   .to('#inicio .eyebrow,#inicio .txt p,#inicio .acts,.hint',{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.07},'-=.9')
   .to('.cup img',{y:0,duration:1.3,ease:'back.out(1.15)',stagger:{each:.09,from:'center'}},'-=1.25');

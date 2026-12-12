@@ -462,6 +462,10 @@ html.rm .hbg .rays{animation:none}
 .wv.up{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:calc(var(--dh)*.7);transform:scaleY(-1);pointer-events:none;display:block}
 #historia{position:relative;z-index:2}
 #lote .cap{bottom:calc(var(--dh)*.7 + 10px)}
+:root{--gt:clamp(30px,5vh,56px);--gb:clamp(64px,10vh,100px)}
+#idea,#proceso,#tiendas,#contacto{padding-top:calc(var(--dh) + var(--gt))}
+#historia{padding-top:clamp(56px,9vh,96px)}
+#historia,#proceso,#tiendas,#contacto{padding-bottom:var(--gb)}
 </style>
 </head>
 <body>

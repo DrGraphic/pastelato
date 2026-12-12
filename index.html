@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A proposal for Pastelato Gelato</title>
+<!-- noindex: la página no aparece en Google. robots.txt deja pasar solo a los robots de vista previa (LinkedIn, WhatsApp, Facebook, X, Slack). -->
+<meta name="robots" content="noindex">
+<meta name="description" content="A 2-minute visual proposal made for Pastelato Gelato by Dr.Graphic in Doral. English / Español.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drgraphic.github.io/pastelato/">
+<meta property="og:title" content="Pastelato Gelato × Dr.Graphic: a visual proposal made for Pastelato">
+<meta property="og:description" content="Retail-ready listings, served photography and video for every Pastelato flavor. A 2-minute look, in English or Español.">
+<meta property="og:image" content="https://drgraphic.github.io/pastelato/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fuente de títulos de la marca (Google Fonts) + Inter para el cuerpo (sustituto de SF). -->
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* COLORES DE LA MARCA: cambia solo estas líneas (y los *-rgb con los mismos valores en R,G,B) */
+  --dark:#540101;      /* color principal oscuro de la marca (títulos, franjas) */
+  --dark-rgb:84,1,1; /* el mismo en R,G,B, p. ej. 4,26,111 */
+  --dark2:#7A1414;    /* una variante un poco más clara del oscuro */
+  --mid:#F67AB5;        /* color secundario (fondos de sección) */
+  --mid-rgb:246,122,181;
+  --pale:#F9F5D0;       /* fondo claro de secciones */
+  --cta:#FE0005;        /* color de botones y llamadas a la acción */
+  --cta-rgb:254,0,5;
+  --acc:#DBBC00;       /* acento (stickers, detalles) */
+  --ink:#1d2440;--soft:#5b6584;--white:#fff;--r:22px;
+  --fh:'Lilita One',Inter,system-ui,sans-serif; /* fuente de títulos de la marca; cuerpo siempre Inter */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+html[lang=en] [lang=es],html[lang=es] [lang=en]{display:none!important}
+h1,h2,h3{font-family:var(--fh);font-weight:900;line-height:1.08;color:var(--dark);letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.6vw,50px)}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.band{padding:clamp(64px,9vw,110px) 0}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:760px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--cta);color:#fff;font:700 17px Inter,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(var(--cta-rgb),.28);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+.ai{position:absolute;right:12px;bottom:12px;background:rgba(var(--dark-rgb),.78);color:#fff;font:600 12px Inter;padding:4px 10px;border-radius:999px}
+.strip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--dark);color:#cfe0f6;font-size:13px;padding:8px 18px}
+.strip b{color:#fff}
+.ribbon{height:8px;background:linear-gradient(90deg,var(--acc) 0 33%,var(--mid) 33% 66%,var(--cta) 66%)}
+.lang{display:inline-flex;border:2px solid #fff;border-radius:999px;overflow:hidden;background:rgba(var(--dark-rgb),.35)}
+.lang button{min-height:42px;min-width:92px;border:0;background:transparent;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--dark)}
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--dark)}
+.hero video,.hero .hpost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--dark-rgb),.25) 0%,rgba(var(--dark-rgb),.05) 35%,rgba(var(--dark-rgb),.86) 78%)}
+.hin{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 22px 64px}
+.hero .lang{position:absolute;top:22px;right:22px;z-index:3}
+.hero .elogo{position:absolute;top:22px;left:22px;z-index:3;background:#fff;border-radius:14px;padding:8px 12px}
+.hero .elogo img{height:52px;width:auto}
+.hero h1{color:#fff;font-size:clamp(38px,6.4vw,82px);max-width:900px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{color:#e3edfb;margin:18px 0 28px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.sticker{position:absolute;z-index:3;right:6%;top:42%;transform:rotate(8deg);background:var(--acc);color:var(--dark);font:900 17px var(--fh),sans-serif;padding:14px 18px;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.num{background:var(--pale);border-radius:var(--r);padding:22px}
+.num b{display:block;font:900 clamp(30px,3.6vw,44px) var(--fh),sans-serif;color:var(--dark)}
+.num span{font-size:15px;color:var(--soft)}
+/* looks */
+.looks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.look{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--pale)}
+.look img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.look:hover img{transform:scale(1.04)}
+.look figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--dark);font:800 15px var(--fh);padding:6px 12px;border-radius:999px}
+/* pdp */
+.pdp{margin-top:38px;background:#fff;border:1px solid #d9e4f2;border-radius:var(--r);box-shadow:0 20px 50px rgba(var(--dark-rgb),.08);overflow:hidden}
+.pdp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--pale)}
+.pdp-tag{font-size:13px;color:var(--soft)}
+.tog{display:inline-flex;border:2px solid var(--dark);border-radius:999px;overflow:hidden}
+.tog button{min-height:40px;padding:0 18px;border:0;background:#fff;color:var(--dark);font:700 14px Inter;cursor:pointer}
+.tog button[aria-selected=true]{background:var(--dark);color:#fff}
+.pdp-body{display:grid;grid-template-columns:84px 1fr 1fr;gap:22px;padding:22px}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbs button{border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:none;cursor:pointer;width:72px;height:72px}
+.thumbs button[aria-current=true]{border-color:var(--dark)}
+.stage{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#fafafa}
+.stage img{width:100%;height:100%;object-fit:contain}
+.stage .count{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font:600 12px Inter;padding:3px 9px;border-radius:999px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--dark);font:700 24px Inter;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.nav.prev{left:10px}.nav.next{right:10px}
+.pinfo .brand{font:800 13px Inter;letter-spacing:.12em;color:var(--mid)}
+.pinfo h3{font-size:26px;margin:6px 0 12px}
+.pinfo .cap{color:var(--soft);min-height:52px}
+.pinfo ul{margin:18px 0 0 18px;color:var(--ink)}
+.pinfo li{margin:6px 0}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.fact{background:#fff;border-radius:var(--r);padding:26px;border-top:6px solid var(--mid)}
+.fact:nth-child(2){border-color:var(--acc)}.fact:nth-child(3){border-color:var(--cta)}
+.fact h3{font-size:24px;margin-bottom:8px}
+.fact p{color:var(--soft);font-size:16px}
+/* lines video */
+.serve{background:var(--dark);color:#fff}
+.serve h2{color:#fff}.serve .lead{color:#cfe0f6}
+.vbox{position:relative;margin-top:34px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:#0a1f66}
+.vbox video{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.chips button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font:700 15px Inter;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--dark)}
+/* ad */
+.ad{position:relative;overflow:hidden;background:var(--mid)}
+.ad picture img{width:100%;height:auto}
+.adtxt{position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:42%}
+.adtxt h2{color:var(--dark)}
+.adtxt p{color:var(--dark);font-weight:500;margin:14px 0 22px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:38px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid #dbe6f3;display:flex;flex-direction:column}
+.card .media{position:relative;aspect-ratio:16/10;background:var(--pale);overflow:hidden}
+.card .media img,.card .media video{width:100%;height:100%;object-fit:cover}
+.card .media.split{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff}
+.card .media.vert{display:flex;justify-content:center;background:var(--dark)}
+.card .media.vert video{width:auto;height:100%;aspect-ratio:9/16}
+.card .body{padding:22px 24px 26px}
+.card .k{font:800 12px Inter;letter-spacing:.12em;color:var(--cta)}
+.card h3{font-size:24px;margin:6px 0 8px}
+.card p{color:var(--soft);font-size:16px}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.slides img.on{opacity:1}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:6px;justify-content:center}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.6);cursor:pointer;padding:0}
+.dots button.on{background:#fff}
+.card.wide{grid-column:1/-1}
+.card.ugcc{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,36%);gap:28px;padding:26px;align-items:stretch}
+.ugl{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.ugcc h3{font-size:clamp(30px,3.4vw,42px);line-height:1.1}
+#servicios .card.ugcc{background:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.7),rgba(255,255,255,0) 55%),#FFF6D1 !important}
+.ugsub{font:700 clamp(18px,2.1vw,22px)/1.25 Inter,sans-serif;color:var(--cta);text-wrap:balance}
+.ugli{margin-left:18px;color:var(--ink)}.ugli li{margin:4px 0}
+.plan{display:grid;gap:10px}
+.pnote{color:var(--soft)}
+.plan .pl{background:var(--pale);border:2px solid #d3e3f3;border-radius:16px;padding:12px 14px}
+.plan .pl b{font-family:var(--fh),sans-serif;font-weight:900;color:var(--dark)}
+.lk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lk figure{margin:0;position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:2px solid var(--dark)}
+.lk img{width:100%;height:100%;object-fit:cover}
+.lk figcaption{position:absolute;left:6px;bottom:6px;padding:3px 8px;border-radius:999px;background:#fff;color:var(--dark);font:700 10px Inter,sans-serif;border:1.5px solid var(--dark)}
+.ugcv{position:relative;border-radius:22px;overflow:hidden;border:3px solid var(--dark);background:#000;cursor:pointer;min-height:520px}
+.ugcv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ugcv .ov{position:absolute;left:50%;top:8%;transform:translateX(-50%) rotate(-4deg);display:flex;align-items:center;gap:8px;padding:8px 14px 8px 46px;border:2.5px solid var(--dark);border-radius:14px;background:repeating-linear-gradient(90deg,var(--cta) 0 16px,#d90000 16px 18px,var(--cta) 18px 34px);box-shadow:0 0 0 4px #fff,5px 7px 0 4px rgba(var(--dark-rgb),.5);white-space:nowrap}
+.ugcv .ov b{font:900 17px/1 var(--fh),sans-serif;color:#FFF3C4;letter-spacing:.03em;text-shadow:2px 2px 0 var(--dark)}
+.ugcv .ov .tq{position:absolute;left:-26px;top:50%;width:62px;transform:translateY(-55%) rotate(-24deg);filter:drop-shadow(2px 3px 0 rgba(var(--dark-rgb),.45))}
+.ugcv .ov2{position:absolute;left:50%;bottom:12%;transform:translateX(-50%) rotate(2deg);display:flex;align-items:center;background:#fff;border:2.5px solid var(--dark);border-radius:999px;box-shadow:0 0 0 4px #fff,4px 6px 0 4px rgba(var(--dark-rgb),.45);white-space:nowrap;overflow:hidden}
+.ugcv .ov2 i{display:flex;align-items:center;gap:5px;padding:6px 11px 6px 8px;font:700 12.5px Inter,sans-serif;font-style:normal;color:var(--dark)}
+.ugcv .ov2 i+i{background:var(--acc);border-left:2.5px solid var(--dark)}
+.ugcv .ov2 svg{width:19px;height:19px;flex:none}
+.ugcv .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(var(--dark-rgb),.75);color:#fff;font-size:28px;display:grid;place-items:center;transition:opacity .2s;padding-left:5px}
+.ugcv.on .play{opacity:0}
+.ugcv .disc{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#fff;font:500 10px Inter,sans-serif;opacity:.85;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@media(max-width:900px){.card.ugcc{grid-template-columns:1fr}.ugcv{min-height:0;aspect-ratio:9/16;max-width:340px;width:100%;justify-self:center}}
+.ugcv{align-self:start;width:100%;min-height:0;aspect-ratio:9/16}
+.ugcv video{object-fit:contain}
+/* UGC card, desktop: same layout as Kiosco */
+#servicios .card.ugcc .ugsub{margin:4px 0 2px;font:700 clamp(18px,2.1vw,22px)/1.25 Inter,sans-serif;color:var(--cta);text-wrap:balance}
+@media(min-width:901px){.card.ugcc{grid-template-columns:minmax(0,1fr) minmax(300px,40%);align-items:start}.card.ugcc .ugcv{align-self:start;aspect-ratio:9/16;height:auto;min-height:0;max-width:none;width:100%;position:sticky;top:24px}.card.ugcc .ugcv video{object-fit:cover}}
+@media(max-width:900px){.card.ugcc{display:flex;flex-direction:column;gap:0}.card.ugcc .ugl{display:contents}.card.ugcc .ugl>*{order:1}.card.ugcc .ugl>*+*{margin-top:12px}.card.ugcc .ugl>h3{order:-2}.card.ugcc .ugl>.ugsub{order:-1}.card.ugcc .ugcv{order:0;margin:16px auto 20px;align-self:center}}
+.ugcv .ov{top:auto;bottom:28%;left:44%;transform:translateX(-50%) rotate(-4deg)}
+.ugcv .ov2{bottom:21%;left:44%;transform:translateX(-50%) rotate(2deg) scale(.8)}
+.ugcv .disc{bottom:6px}
+@media(max-width:600px){.lk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.about .lead,.about p,.about li,.about .cv{color:#fff !important}
+.about .step p{color:var(--ink) !important}.about .step b{color:var(--dark)}.about .mau{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.drg{width:180px;margin-bottom:18px}
+.creds{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.creds img{width:74px;height:74px}
+.creds .cv{font:600 14px Inter;color:var(--dark)}
+.mau{color:var(--dark);font-weight:700}
+.seals{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.seal{background:var(--pale);color:var(--dark);font:700 13px Inter;padding:8px 12px;border-radius:999px}
+.steps{margin-top:24px;display:grid;gap:12px;counter-reset:s}
+.step{background:#fff;border-radius:16px;padding:16px 18px 16px 62px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--dark);color:#fff;font:800 16px var(--fh);display:grid;place-items:center}
+/* close */
+.close{background:var(--dark);color:#fff;text-align:center}
+.close h2{color:#fff;font-size:clamp(44px,8vw,96px)}
+.close .lead{color:#cfe0f6;margin:18px auto 28px}
+.contact{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:28px;font-size:15px;color:#cfe0f6}
+.contact a{color:#fff}
+.close .drgw{display:inline-block;margin-top:30px;background:none;padding:0;border-radius:0;box-shadow:none}
+.close .drgw img{height:64px;width:auto;opacity:.72;transition:opacity .25s}
+.close .drgw:hover img,.close .drgw:focus-visible img{opacity:1}
+footer{background:#02114a;color:#9fb2d8;font-size:13px;text-align:center;padding:18px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+/* scroll reveal: gentle bounce, same as Kiosco */
+.rv{opacity:0;translate:0 23px;rotate:var(--rr,-1.25deg);scale:.97}
+.rv.in{animation:pkdrop .85s cubic-bezier(.2,.9,.3,1.1) var(--rd,0ms) both}
+@keyframes pkdrop{0%{opacity:0;translate:0 23px;rotate:var(--rr,-1.25deg);scale:.97}45%{opacity:1;translate:0 -5.5px;rotate:calc(var(--rr,-1.25deg) * -.45);scale:1.01}72%{translate:0 2px;rotate:calc(var(--rr,-1.25deg) * .18);scale:.9975}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
+@media (max-width:900px){
+ .nums{grid-template-columns:repeat(2,1fr)}
+ .looks{grid-template-columns:repeat(2,1fr)}
+ .pdp-body{grid-template-columns:1fr}
+ .thumbs{flex-direction:row;overflow-x:auto;order:2}
+ .facts,.grid,.about{grid-template-columns:1fr}
+ .adtxt{position:static;transform:none;max-width:none;padding:28px 22px 34px;background:var(--pale)}
+ .sticker{top:auto;bottom:46%;right:4%;font-size:14px}
+ .hero .elogo img{height:40px}
+ .lang button{min-width:72px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;rotate:none;scale:none}.rv.in{animation:none}html{scroll-behavior:auto}}
+/* product scroll header (same build as Kiosco's flavor header) */
+.flv{position:relative;background:var(--pale)}
+.flv-pin{position:relative;padding:28px 18px 40px}
+.flv .fl{position:relative;display:grid;grid-template-columns:1fr;justify-items:center;gap:10px;padding:26px 18px 30px;margin:0 auto 16px;max-width:560px;border-radius:24px;background:var(--bg);color:var(--dark);overflow:hidden}
+.flv .fl-word{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:900 clamp(64px,22vw,140px)/.9 var(--fh),sans-serif;color:transparent;-webkit-text-stroke:2px var(--dk);opacity:.55;white-space:nowrap;pointer-events:none;letter-spacing:-.01em}
+.flv .fl-pack{position:relative;z-index:1;width:auto;height:calc(min(300px,62vw)*var(--sc,1));filter:drop-shadow(0 18px 22px rgba(var(--dark-rgb),.28))}
+.flv .fl-info{position:relative;z-index:1;text-align:center}
+.flv .fl-n{display:inline-block;font:800 12px Inter,sans-serif;letter-spacing:.12em;color:var(--dk)}
+.flv .fl-info h2{font:900 clamp(26px,4vw,40px)/1.05 var(--fh),sans-serif;color:var(--dark);margin:4px 0 6px}
+.flv .fl-info p{margin:0 0 10px;font:500 16px/1.4 Inter,sans-serif;color:var(--dark)}
+.flv .fl-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.flv .fl-chips>span{background:#fff;color:var(--dark);border:2px solid var(--dark);border-radius:999px;padding:4px 12px;font:700 13px Inter,sans-serif}
+.flv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1200px;margin:0 auto 14px}
+.flv-kick{font:800 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dark)}
+.flv-tag{font:700 12px Inter,sans-serif;color:var(--dark);background:rgba(255,255,255,.7);border-radius:999px;padding:5px 12px}
+.flv-dots,.flv-cue{display:none}
+.flv.on{height:calc(100svh + var(--n) * 70svh)}
+.flv.on .flv-pin{position:sticky;top:0;height:100svh;padding:0;overflow:hidden}
+.flv.on .flv-top{position:absolute;left:0;right:0;top:0;z-index:20;margin:0;max-width:none;padding:18px clamp(18px,4vw,48px)}
+.flv.on .fl{position:absolute;inset:0;max-width:none;margin:0;border-radius:0;padding:0;display:block;background:var(--bg);clip-path:inset(var(--cut,0%) 0 0 0);will-change:clip-path}
+.flv.on .fl-word{top:47%;font-size:var(--fs,18vw);-webkit-text-stroke:2.5px var(--dk);opacity:.6}
+.flv.on .fl-pack{position:absolute;left:50%;top:50%;height:calc(min(64svh,620px)*var(--sc,1));max-width:70vw;object-fit:contain;transform:translate(-50%,-50%)}
+.flv.on .fl-info{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(24px,6svh,56px);max-width:360px;text-align:left}
+.flv.on .fl-chips{justify-content:flex-start}
+.flv.on .flv-dots{display:flex;flex-direction:column;gap:10px;position:absolute;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);z-index:20}
+.flv-dots button{width:14px;height:14px;padding:0;border-radius:50%;border:2px solid var(--dark);background:transparent;cursor:pointer}
+.flv-dots button[aria-current=true]{background:var(--dark)}
+.flv.on .flv-cue{display:block;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;font:800 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dark);transition:opacity .4s}
+.flv-cue::after{content:"";display:block;width:2px;height:22px;margin:6px auto 0;background:var(--dark);animation:cue 1.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+.flv.moved .flv-cue{opacity:0}
+@media (max-width:700px){
+ .flv.on .flv-top{padding:12px 16px}
+ .flv-tag{display:none}
+ .flv.on .fl-word{top:21%}
+ .flv.on .fl-pack{top:46%;height:calc(min(38svh,400px)*var(--sc,1));max-width:72vw}
+ .flv.on .fl-info{left:16px;right:16px;bottom:max(78px,10svh);max-width:none;text-align:center}
+ .flv.on .fl-chips{justify-content:center}
+ .flv.on .flv-dots{right:10px;top:46%;gap:8px}
+ .flv-dots button{width:11px;height:11px}
+ .flv.on .flv-cue{display:none}
+ .flv.on .fl-n{display:none}
+ .flv.on .fl-info h2{font-size:28px}
+ .flv.on .fl-info p{font-size:15px}
+}
+@media (prefers-reduced-motion: reduce){.flv-cue::after{animation:none}}
+.flv-r{display:flex;align-items:center;gap:10px}
+.lang-flv{border-color:var(--dark);background:rgba(255,255,255,.6)}
+.lang-flv button{color:var(--dark);min-width:52px;min-height:36px}
+.lang-flv button[aria-pressed=true]{background:var(--dark);color:#fff}
+.srcs{margin-top:8px;font-size:13px;color:var(--dark);opacity:.85}.srcs a{color:var(--dark);text-decoration:underline;text-underline-offset:2px;font-weight:600;white-space:nowrap}
+/* founder video, same layout as Kiosco: badges over the video */
+.whov{position:relative;margin-top:18px;border-radius:22px;overflow:hidden;background:var(--dark);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 44px rgba(var(--dark-rgb),.22)}
+.whov video{display:block;width:100%;height:auto}
+.whov::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.85)}
+.whov .ai{left:12px;right:auto;top:12px;bottom:auto}
+.whov .creds{position:absolute;left:12px;top:44px;z-index:2;margin:0;display:flex;flex-direction:column;align-items:center;gap:7px}
+.whov .creds img{display:block;width:auto;height:48px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));transition:transform .2s}
+.whov .creds a:hover img{transform:scale(1.08) rotate(-3deg)}
+.whov .creds .cv{max-width:74px;font:600 10px/1.15 Inter,sans-serif;color:#fff;text-align:center;text-decoration:underline;text-underline-offset:2px;opacity:.92}
+@media(max-width:600px){.whov .creds{left:8px;top:34px;gap:5px}.whov .creds img{height:32px}.whov .creds .cv{font-size:9px}}
+/* ===== Liquid Glass layer (Track 1: blur + saturate, bright rim, brand-colour backdrop) ===== */
+:root{--g-fill:rgba(255,255,255,.52);--g-fill-hi:rgba(255,255,255,.7);--g-rim:rgba(255,255,255,.75);--g-blur:blur(16px) saturate(175%);
+ --g-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(var(--dark-rgb),.06),0 14px 34px rgba(var(--dark-rgb),.12);
+ --g-dark:rgba(255,255,255,.12);--g-dark-rim:rgba(255,255,255,.32);--g-dark-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.25)}
+/* coloured light behind the glass, so it has something to bend */
+.band{position:relative;isolation:isolate}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(38% 46% at 8% 18%,rgba(86,163,224,.34),transparent 70%),radial-gradient(30% 40% at 92% 26%,rgba(252,206,0,.30),transparent 70%),radial-gradient(34% 40% at 78% 92%,rgba(var(--cta-rgb),.12),transparent 70%),radial-gradient(40% 50% at 30% 96%,rgba(var(--dark-rgb),.10),transparent 70%)}
+.band.serve::before,.band.close::before{background:radial-gradient(40% 50% at 10% 15%,rgba(86,163,224,.35),transparent 70%),radial-gradient(30% 40% at 90% 85%,rgba(252,206,0,.18),transparent 70%)}
+.band[style*="--mid"]::before{background:radial-gradient(40% 50% at 90% 10%,rgba(255,255,255,.45),transparent 70%),radial-gradient(34% 44% at 6% 90%,rgba(252,206,0,.32),transparent 70%)}
+/* light glass panels */
+.num,.pdp,.fact,.card,.step,.seal,.flv-tag,.flv .fl-chips>span,.tog,.thumbs button,.lang-flv{
+ background:var(--g-fill);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-rim);box-shadow:var(--g-shadow)}
+.num,.fact,.card,.step{border-radius:var(--r)}
+.fact{border-top:1px solid var(--g-rim);box-shadow:inset 0 4px 0 var(--mid),var(--g-shadow)}
+.fact:nth-child(2){box-shadow:inset 0 4px 0 var(--acc),var(--g-shadow)}.fact:nth-child(3){box-shadow:inset 0 4px 0 var(--cta),var(--g-shadow)}
+.pdp{border-radius:26px}
+.pdp-top{background:transparent;border-bottom:1px solid rgba(var(--dark-rgb),.08)}
+.card .media{background:rgba(235,245,248,.6)}
+/* panels that sit inside glass get a tint, never a second blur */
+.plan .pl{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff}
+.stage{background:rgba(255,255,255,.7)}
+/* pills and toggles */
+.tog{border-radius:999px;padding:3px;gap:3px;border-color:var(--g-rim)}
+.tog button{background:transparent;border-radius:999px;transition:background .25s,color .25s}
+.tog button[aria-selected=true]{background:var(--dark);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 12px rgba(var(--dark-rgb),.25)}
+.lang-flv{padding:3px;gap:3px}
+.lang-flv button{border-radius:999px}
+.flv .fl-chips>span{border-color:var(--g-rim);color:var(--dark)}
+.seal{color:var(--dark)}
+.thumbs button{border-radius:12px}
+.thumbs button[aria-current=true]{border:2px solid var(--dark)}
+/* dark glass: over video, photos and the navy bands */
+.lang,.btn.ghost,.chips button,.ai,.stage .count,.ugcv .play,.hero .elogo{
+ -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+.lang{background:var(--g-dark);border:1px solid var(--g-dark-rim);box-shadow:var(--g-dark-shadow);padding:3px;gap:3px}
+.lang button{border-radius:999px}
+.btn.ghost{background:var(--g-dark);border:1px solid var(--g-dark-rim);box-shadow:var(--g-dark-shadow)}
+.chips button{background:var(--g-dark);border:1px solid var(--g-dark-rim);box-shadow:var(--g-dark-shadow)}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(252,206,0,.35)}
+.ai,.stage .count{background:rgba(var(--dark-rgb),.45);border:1px solid rgba(255,255,255,.3)}
+.ugcv .play{background:rgba(var(--dark-rgb),.4);border:1px solid rgba(255,255,255,.4);box-shadow:var(--g-dark-shadow)}
+.hero .elogo{background:rgba(255,255,255,.82);border:1px solid var(--g-rim);box-shadow:var(--g-shadow)}
+.nav{background:var(--g-fill-hi);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-rim);box-shadow:var(--g-shadow)}
+/* primary button: brand red with a glass sheen on top */
+.btn:not(.ghost){background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 52%,rgba(0,0,0,.06)),var(--cta);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 6px rgba(120,0,0,.25),0 10px 26px rgba(var(--cta-rgb),.3)}
+.btn{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.btn:active{transform:scale(.97)}
+/* image frames: a thin bright rim, like light caught on the edge of glass */
+.look,.card .media,.stage,.vbox,.lk figure,.ugcv{position:relative}
+.look::after,.card .media::after,.stage::after,.vbox::after,.lk figure::after,.ugcv::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -18px 30px -24px rgba(var(--dark-rgb),.35)}
+.lk figure{border:1px solid var(--g-rim);box-shadow:0 8px 20px rgba(var(--dark-rgb),.14)}
+.look figcaption,.lk figcaption{background:rgba(255,255,255,.62);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-rim);box-shadow:inset 0 1px 0 #fff}
+/* no glass on glass: controls inside a glass panel get a tint instead of a second blur */
+.pdp :is(.tog,.thumbs button,.nav,.count),.card :is(.ai,.lk figcaption,.play,.dots button){-webkit-backdrop-filter:none;backdrop-filter:none}
+.pdp .tog{background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(var(--dark-rgb),.08)}
+.pdp .thumbs button{background:rgba(255,255,255,.75);box-shadow:none}
+.pdp .nav{background:rgba(255,255,255,.9)}
+.card .ai{background:rgba(var(--dark-rgb),.78)}.card .lk figcaption{background:rgba(255,255,255,.9)}.card .ugcv .play{background:rgba(var(--dark-rgb),.72)}
+.lang.lang-flv{background:var(--g-fill);border:1px solid var(--g-rim);box-shadow:var(--g-shadow)}
+/* fallbacks */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .num,.pdp,.fact,.card,.step,.seal,.flv-tag,.flv .fl-chips>span,.tog,.thumbs button,.lang-flv,.nav,.look figcaption,.lk figcaption{background:rgba(255,255,255,.92)}
+ .lang,.btn.ghost,.chips button{background:rgba(var(--dark-rgb),.55)}}
+@media (prefers-reduced-transparency:reduce){
+ .band::before{display:none}
+ .num,.pdp,.fact,.card,.step,.seal,.flv-tag,.flv .fl-chips>span,.tog,.thumbs button,.lang-flv,.nav,.look figcaption,.lk figcaption,.hero .elogo{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .lang,.btn.ghost,.chips button,.ai,.stage .count,.ugcv .play{background:var(--dark);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){
+ .num,.pdp,.fact,.card,.step,.seal,.tog,.nav,.look figcaption,.lk figcaption{background:#fff;border:2px solid var(--dark)}
+ .lang,.btn.ghost,.chips button{background:var(--dark);border:2px solid #fff}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+/* ===== Liquid Glass v2: stronger material, glossy buttons ===== */
+.band::before{background:radial-gradient(40% 48% at 8% 18%,rgba(86,163,224,.48),transparent 70%),radial-gradient(32% 42% at 92% 24%,rgba(252,206,0,.42),transparent 70%),radial-gradient(34% 40% at 76% 92%,rgba(var(--cta-rgb),.16),transparent 70%),radial-gradient(42% 52% at 28% 96%,rgba(var(--dark-rgb),.14),transparent 70%)}
+/* panels: layered glass = top sheen + corner caustic + clear body, bright rim, inner glow */
+.num,.fact,.card,.step,.pdp{
+ background:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.34) 100%);
+ -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+ border:1px solid rgba(255,255,255,.9);
+ box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(255,255,255,.45),inset 0 0 26px rgba(255,255,255,.4),0 18px 44px rgba(var(--dark-rgb),.16),0 2px 6px rgba(var(--dark-rgb),.06)}
+.fact{box-shadow:inset 0 4px 0 var(--mid),inset 1.5px 1.5px 0 rgba(255,255,255,.95),inset 0 0 26px rgba(255,255,255,.4),0 18px 44px rgba(var(--dark-rgb),.16)}
+.fact:nth-child(2){box-shadow:inset 0 4px 0 var(--acc),inset 1.5px 1.5px 0 rgba(255,255,255,.95),inset 0 0 26px rgba(255,255,255,.4),0 18px 44px rgba(var(--dark-rgb),.16)}
+.fact:nth-child(3){box-shadow:inset 0 4px 0 var(--cta),inset 1.5px 1.5px 0 rgba(255,255,255,.95),inset 0 0 26px rgba(255,255,255,.4),0 18px 44px rgba(var(--dark-rgb),.16)}
+.seal,.flv-tag,.flv .fl-chips>span{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.32));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 2px rgba(var(--dark-rgb),.06),0 6px 16px rgba(var(--dark-rgb),.12)}
+.plan .pl{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(var(--dark-rgb),.06)}
+/* glossy buttons: a bright lens highlight on the top half, a glow at the bottom edge, a light sweep on hover */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn>span{position:relative;z-index:2}
+.btn::before{content:"";position:absolute;z-index:1;left:7%;right:7%;top:3px;height:50%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.12));pointer-events:none}
+.btn::after{content:"";position:absolute;z-index:1;top:-20%;bottom:-20%;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;transition:left .7s ease}
+.btn:hover::after{left:125%}
+.btn:not(.ghost){background:radial-gradient(90% 70% at 50% 120%,rgba(255,140,120,.75),transparent 60%),linear-gradient(180deg,#ff3b2f 0%,var(--cta) 55%,#c40000 100%);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 8px rgba(255,170,160,.55),0 12px 28px rgba(var(--cta-rgb),.35),0 2px 4px rgba(120,0,0,.25)}
+.btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 8px rgba(255,255,255,.15),0 10px 26px rgba(0,0,0,.25)}
+.btn.ghost::before{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
+/* pills and toggles get the same gloss */
+.lang button,.tog button,.chips button,.lang-flv button{position:relative}
+.lang button[aria-pressed=true],.tog button[aria-selected=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 6px rgba(var(--dark-rgb),.12),0 4px 12px rgba(var(--dark-rgb),.25)}
+.lang button[aria-pressed=true]{background:linear-gradient(180deg,#fff,#e6eefb)}
+.tog button[aria-selected=true],.lang-flv button[aria-pressed=true]{background:linear-gradient(180deg,#2c4fc4 0%,var(--dark) 60%,#020f45 100%);color:#fff}
+.chips button{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(0,0,0,.2)}
+.chips button[aria-pressed=true]{background:linear-gradient(180deg,#ffe25c,var(--acc) 55%,#e0b400);border-color:rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(160,110,0,.3),0 8px 18px rgba(252,206,0,.4)}
+.nav{background:radial-gradient(60% 50% at 40% 25%,#fff,rgba(255,255,255,.7) 60%,rgba(255,255,255,.55));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(var(--dark-rgb),.1),0 6px 16px rgba(var(--dark-rgb),.2)}
+@media (prefers-reduced-motion:reduce){.btn::after{display:none}}
+@media (prefers-reduced-transparency:reduce){.num,.fact,.card,.step,.pdp,.seal,.plan .pl{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){.num,.fact,.card,.step,.pdp,.seal{background:#fff;border:2px solid var(--dark)}.btn::before,.btn::after{display:none}}
+
+/* ad band: glass panel behind text over the yogurt photo */
+@media (min-width:901px){.adtxt{z-index:2;padding:26px 28px 28px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.62));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 18px 40px rgba(var(--dark-rgb),.18);max-width:36%}}
+@media (min-width:901px) and (prefers-reduced-transparency:reduce){.adtxt{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* today mode: platform labels on thumbs and stage */
+.thumbs button{position:relative}
+.thumbs button small{position:absolute;left:0;right:0;bottom:0;font:700 9.5px/1.7 system-ui,sans-serif;letter-spacing:.02em;background:rgba(var(--dark-rgb),.88);color:#fff;text-align:center}
+.stage{position:relative}
+.stage .plat{position:absolute;top:12px;left:12px;z-index:2;padding:6px 12px;border-radius:999px;background:var(--dark);color:#fff;font:700 13px/1.2 system-ui,sans-serif}
+.stage .plat[hidden]{display:none}
+/* floating-pack hero: flat navy, draggable packs that float and show the served product on tap */
+.hero.fh{align-items:center;justify-content:center;text-align:center;background:var(--dark);min-height:min(94vh,880px)}
+.hero.fh::after{display:none}
+.fh .hin{z-index:3;max-width:760px;padding:96px 22px 72px;pointer-events:none}
+.fh .hin a,.fh .hin .elogo{pointer-events:auto}
+.fh .elogo{position:static;display:inline-block;background:#fff;border-radius:20px;padding:12px 20px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.fh .elogo img{height:clamp(56px,7vw,84px);width:auto}
+.fh-love{margin:22px 0 6px;font:800 clamp(16px,1.6vw,20px)/1.2 var(--fh),Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7FC4F0}
+.fh h1{margin:0 auto;max-width:14ch}
+.fh .lead{margin:18px auto 28px;max-width:58ch}
+.fh .hbtns{justify-content:center}
+.fh-hint{display:inline-flex;align-items:center;gap:7px;margin:22px 0 0;background:var(--acc);color:var(--dark);font:900 14px var(--fh),sans-serif;padding:9px 14px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.22);transform:rotate(-3deg);animation:fhwig 3.4s ease-in-out infinite}
+.fh-hint svg{flex:none}
+@keyframes fhwig{0%,70%,100%{transform:rotate(-3deg)}78%{transform:rotate(2deg)}86%{transform:rotate(-5deg)}93%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.fh-hint{animation:none}}
+.fh .sticker{top:auto;bottom:26px;right:26px}
+.fh-stage{position:absolute;inset:0;z-index:2}
+.fh-fx{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+.fh-pk{position:absolute;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;width:var(--w);transform-origin:50% 60%;animation:fhfloat var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+.fh-pk img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
+.fh-pk.drag{cursor:grabbing;animation:none;z-index:6}
+.fh-pk.drag img{filter:drop-shadow(0 28px 26px rgba(0,0,0,.42))}
+.fh-pk:focus-visible{outline:3px solid var(--acc);outline-offset:6px;border-radius:12px}
+@keyframes fhfloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) * -1 + 1deg))}}
+.fh-srv{position:absolute;z-index:5;width:clamp(170px,21vw,320px);pointer-events:none;opacity:0;transform:scale(.25);transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.fh-srv.on{opacity:1;transform:scale(1)}
+.fh-srv img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 24px rgba(0,0,0,.4))}
+.fh-srv b{display:block;width:max-content;max-width:100%;margin:6px auto 0;padding:6px 14px;border-radius:999px;background:var(--acc);color:var(--dark);font:800 14px/1.2 var(--fh),Inter,sans-serif}
+@media (max-width:900px){.fh .hin{padding:84px 18px 120px}.fh-srv{width:clamp(150px,44vw,240px)}}
+@media (prefers-reduced-motion:reduce){.fh-pk{animation:none;transform:rotate(var(--r))}.fh-srv{transition:opacity .2s}.fh-srv,.fh-srv.on{transform:none}}
+.q3d{background:radial-gradient(90% 80% at 50% 35%,#fff 0,#f3f6fa 60%,#e6ecf3 100%)}
+.q3d canvas{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab;touch-action:pan-y}
+.q3d canvas:active{cursor:grabbing}
+.q3d.gl canvas{display:block}.q3d.gl>img{visibility:hidden}
+.q3stk{position:absolute;right:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:var(--dark);font:900 13px var(--fh),sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.18);transform:rotate(6deg);pointer-events:none;animation:q3wig 3.2s ease-in-out infinite}
+.q3stk svg{flex:none}
+@keyframes q3wig{0%,70%,100%{transform:rotate(6deg)}78%{transform:rotate(-2deg)}86%{transform:rotate(9deg)}93%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.q3stk{animation:none}}
+@media (max-width:560px){.q3stk{font-size:12px;padding:7px 10px;right:10px;top:10px}}
+.q3tag{position:absolute;left:12px;bottom:12px;z-index:2;font:700 11px Inter,sans-serif;color:#fff;background:var(--dark);border-radius:999px;padding:5px 10px;pointer-events:none}
+.nums.svcs .num.svc{border:0;color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 36px rgba(var(--dark-rgb),.18);padding:26px 24px 28px;display:flex;flex-direction:column;gap:8px}
+.nums.svcs .num.svc i{font:800 13px Inter,sans-serif;font-style:normal;letter-spacing:.12em;opacity:.85}
+.nums.svcs .num.svc b{font:900 clamp(26px,2.7vw,36px)/1.08 var(--fh),sans-serif;color:#fff;letter-spacing:-.01em}
+.nums.svcs .num.svc>span{font-size:16.5px;line-height:1.45;color:#fff;opacity:.95}
+.nums.svcs .num.svc span{color:#fff}
+.nums.svcs .c1{background:linear-gradient(160deg,#F2B300 0%,#D99200 100%)}
+.nums.svcs .c1 b,.nums.svcs .c1>span,.nums.svcs .c1 i{text-shadow:0 1px 2px rgba(120,60,0,.35)}
+.nums.svcs .c2{background:linear-gradient(160deg,var(--dark2) 0%,var(--dark) 100%)}
+.nums.svcs .c3{background:linear-gradient(160deg,var(--cta) 0%,#C80000 100%)}
+.nums.svcs .c4{background:linear-gradient(160deg,var(--mid) 0%,var(--mid) 100%)}
+#resultados::before{background:radial-gradient(46% 56% at 6% 14%,rgba(var(--cta-rgb),.34),transparent 70%),radial-gradient(40% 50% at 94% 22%,rgba(var(--cta-rgb),.26),transparent 70%),radial-gradient(44% 50% at 70% 96%,rgba(var(--cta-rgb),.3),transparent 70%),radial-gradient(30% 36% at 30% 92%,rgba(252,206,0,.22),transparent 70%),radial-gradient(26% 30% at 52% 8%,rgba(86,163,224,.18),transparent 70%)}
+/* section headers: centered on desktop, left on phones */
+@media (min-width:701px){.band .wrap>h2,.band .wrap>.lead,.band .wrap>.note,.band .wrap>.srcs{text-align:center;margin-left:auto;margin-right:auto}.band .wrap>.note,.band .wrap>.srcs{max-width:760px}}
+@media (max-width:700px){
+ .band .wrap>h2,.band .wrap>.lead,.band .wrap>.note,.band .wrap>.srcs,.wrap.center>h2,.wrap.center>.lead{text-align:left;margin-left:0;margin-right:0}
+ .close{text-align:left}.close .contact{justify-content:flex-start}.close .lead{margin-left:0;margin-right:0}
+ html,body{overflow-x:clip}
+}
+/* service cards: room for the big titles */
+@media (max-width:1180px){.nums.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.nums.svcs{grid-template-columns:1fr}.nums.svcs .num.svc b{font-size:28px}}
+.nums.svcs .num.svc b{overflow-wrap:break-word;hyphens:auto}
+.nums.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){.nums.svcs{grid-template-columns:1fr}}
+.nums.svcs .num.svc{padding:30px 30px 32px}
+.nums.svcs .num.svc b{font-size:40px !important;line-height:1.08;letter-spacing:-.02em;hyphens:none !important;overflow-wrap:normal !important}
+@media (max-width:1180px){.nums.svcs .num.svc b{font-size:clamp(26px,calc((100vw - 178px) / 15.6),36px) !important}}
+@media (max-width:560px){.nums.svcs .num.svc b{font-size:min(30px,calc((100vw - 104px) / 7.8)) !important}}
+.nums.svcs .num.svc b span{font-size:inherit;line-height:inherit;letter-spacing:inherit;font-weight:inherit;color:#fff}
+/* service panels: animated icons */
+.nums.svcs .svi{display:grid;place-items:center;width:64px;height:64px;margin:-4px 0 6px;border-radius:18px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.nums.svcs .svi svg{width:46px;height:46px;overflow:visible;stroke-width:2.5}
+.svi .sv-clap{transform-origin:7px 20px;animation:svclap 2.8s ease-in-out infinite}
+@keyframes svclap{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-16deg)}80%{transform:rotate(0)}}
+.svi .sv-play{transform-origin:24px 31px;animation:svpulse 2.8s ease-in-out infinite}
+@keyframes svpulse{0%,78%,100%{transform:scale(1)}86%{transform:scale(1.25)}}
+.svi .sv-k1{animation:svk1 3.2s ease-in-out infinite}.svi .sv-k2{animation:svk2 3.2s ease-in-out infinite}.svi .sv-k3{animation:svk3 3.2s ease-in-out infinite}
+@keyframes svk1{0%,100%{transform:translateX(0)}50%{transform:translateX(16px)}}
+@keyframes svk2{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+@keyframes svk3{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+.svi .sv-iris{transform-origin:24px 26px;animation:sviris 2.6s ease-in-out infinite}
+@keyframes sviris{0%,70%,100%{transform:scale(1)}78%{transform:scale(.3)}88%{transform:scale(1)}}
+.svi .sv-burst,.svi .sv-flash{opacity:0;animation:svflash 2.6s ease-out infinite}
+@keyframes svflash{0%,72%{opacity:0}76%{opacity:1}92%,100%{opacity:0}}
+.svi .sv-scan{animation:svscan 2.4s ease-in-out infinite}
+@keyframes svscan{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.svi .sv-tap{transform-origin:24px 33px;animation:svtap 2.4s ease-out infinite}
+@keyframes svtap{0%{transform:scale(.6);opacity:1}70%,100%{transform:scale(1.9);opacity:0}}
+@media (max-width:560px){.nums.svcs .svi{width:56px;height:56px;border-radius:16px}.nums.svcs .svi svg{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.svi *{animation:none !important}.svi .sv-burst,.svi .sv-flash{opacity:0}.svi .sv-tap{opacity:1}}
+/* service panels: liquid glass */
+.nums.svcs .num.svc{position:relative;overflow:hidden;isolation:isolate;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -14px 28px -18px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px -10px rgba(var(--dark-rgb),.28);transition:opacity .7s,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.nums.svcs .num.svc>*{position:relative;z-index:1}
+.nums.svcs .num.svc::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:radial-gradient(120% 70% at 12% -10%,rgba(255,255,255,.55) 0%,rgba(255,255,255,.14) 38%,rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 45%)}
+.nums.svcs .num.svc::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;padding:1.5px;background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(255,255,255,.08) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.nums.svcs .c1{background:linear-gradient(160deg,rgba(247,190,10,.88) 0%,rgba(217,146,0,.82) 100%)}
+.nums.svcs .c2{background:linear-gradient(160deg,rgba(18,52,160,.86) 0%,rgba(var(--dark-rgb),.9) 100%)}
+.nums.svcs .c3{background:linear-gradient(160deg,rgba(246,48,48,.86) 0%,rgba(200,0,0,.86) 100%)}
+.nums.svcs .c4{background:linear-gradient(160deg,rgba(var(--mid-rgb),.86) 0%,rgba(47,120,191,.86) 100%)}
+@media (hover:hover){.nums.svcs .num.svc:not(.rv):hover{transform:translateY(-4px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -14px 28px -18px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.16),0 26px 50px -12px rgba(var(--dark-rgb),.36)}}
+@media (prefers-reduced-transparency:reduce){.nums.svcs .num.svc{-webkit-backdrop-filter:none;backdrop-filter:none}.nums.svcs .c1{background:#E0A000}.nums.svcs .c2{background:var(--dark)}.nums.svcs .c3{background:#D60000}.nums.svcs .c4{background:var(--mid)}}
+@media (prefers-contrast:more){.nums.svcs .num.svc::before,.nums.svcs .num.svc::after{display:none}}
+@media (prefers-reduced-motion:reduce){.nums.svcs .num.svc{transition:none}.nums.svcs .num.svc:hover{transform:none}}
+/* packs: gentle visible float */
+.fh-pk img{animation:fhbob calc(var(--d) * .7) ease-in-out infinite;animation-delay:var(--dl);will-change:transform}
+@keyframes fhbob{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}25%{transform:translate3d(3px,-9px,0) rotate(1.6deg)}50%{transform:translate3d(0,-16px,0) rotate(0deg)}75%{transform:translate3d(-3px,-8px,0) rotate(-1.6deg)}}
+.fh-pk.drag img{animation:none}
+@media (prefers-reduced-motion:reduce){.fh-pk img{animation:none}}
+/* no numbers on cards or steps */
+.step::before{display:none !important}.step{padding-left:18px !important}
+/* audio branding card */
+.card .media.aud{background:radial-gradient(120% 100% at 50% 0%,#ffffff 0%,#DDEEF8 55%,#BFE0F7 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 24px 40px}
+.card .media.aud img.alogo{display:block;width:min(58%,300px) !important;height:auto !important;max-height:55%;object-fit:contain !important;position:static !important;flex:none;filter:drop-shadow(0 6px 14px rgba(var(--dark-rgb),.2))}
+.aud .arow{display:flex;align-items:center;gap:12px;height:17%;width:min(62%,260px)}
+.aud .mic{height:100%;width:auto;flex:none}
+.aud .wave{display:flex;align-items:center;gap:4px;height:100%;flex:1}
+.aud .wave i{flex:1;height:calc(var(--h)*100%);background:linear-gradient(180deg,var(--acc) 0%,var(--mid) 50%,var(--cta) 100%);border-radius:3px;transform-origin:center;animation:audw 1.1s ease-in-out var(--d) infinite alternate}
+@keyframes audw{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.aud .wave i{animation:none}}
+.aud .atag{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:800 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dark);opacity:.75}
+/* El Latino logo in the header: 3x, no white plate */
+.fh .elogo{background:none !important;border:0 !important;box-shadow:none !important;padding:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.fh .elogo img{height:clamp(150px,20vw,240px);width:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.28))}
+@media (max-width:700px){.fh .elogo img{height:auto;width:min(78vw,300px)}}
+/* PASTELATO · dirección de marca aprobada el 12 dic 2026
+   VOICE: nostálgico y juguetón, como la heladería del barrio; socio de negocio con los compradores de tiendas.
+   IDEA: la nevera de la heladería del barrio: vasitos de colores sobre crema, paneles de vidrio escarchado.
+   PICTURE: los 5 vasitos y la pinta flotando sobre crema; al tocarlos sueltan chispas, fresa, canela o gotas.
+   COLOUR and TYPE: crema #F9F5D0, granate #540101, rojo del logo #FE0005, amarillo #DBBC00, rosa #F67AB5; Lilita One en títulos, Inter en texto.
+   LAYOUT: encabezado de sabores, hero centrado en crema, galería multitienda, tarjetas, cierre. */
+:root{--ink:#3b1a14;--soft:#7a5a52;font-synthesis:none}
+.hero.fh{background:var(--pale);color:var(--dark)}
+.fh h1{color:var(--dark);font-size:clamp(34px,5vw,64px);max-width:18ch}
+.fh h1 em{color:var(--cta)}
+.fh .lead{color:var(--ink)}
+.fh .btn.ghost{color:var(--dark);border-color:var(--dark)}
+.fh-love{color:var(--cta)}
+.fh .elogo{background:transparent;border:0;box-shadow:none;padding:0}
+.fh-pk img{filter:drop-shadow(0 18px 18px rgba(84,1,1,.22))}
+.fh-pk.drag img{filter:drop-shadow(0 28px 26px rgba(84,1,1,.3))}
+</style>
+</head>
+<body>
+<!-- ============================================================
+  PLANTILLA DE LANDING DE PITCH · Dr.Graphic
+  Todo texto visible va en pareja: <span lang="en">…</span><span lang="es">…</span>
+  (el CSS oculta el idioma que no está activo). Nunca dejes un texto en un solo idioma.
+  Los marcadores entre llaves dobles se reemplazan con el brief de la marca. Lista completa: template/README.md
+============================================================ -->
+
+<!-- MÓDULO 0 · Franja superior: deja claro que es una propuesta y no el sitio oficial -->
+<div class="strip"><span><b lang="en">Dr.Graphic proposal for Pastelato Gelato</b><b lang="es">Propuesta de Dr.Graphic para Pastelato Gelato</b> · <span lang="en">not an official Pastelato site</span><span lang="es">no es un sitio oficial de Pastelato</span></span><span lang="en">Doral, FL · December 2026</span><span lang="es">Doral, FL · diciembre de 2026</span></div>
+<div class="ribbon" aria-hidden="true"></div>
+
+<!-- MÓDULO 1 · Encabezado de productos con scroll (SIEMPRE PRIMERO, igual que Kiosco).
+     5 productos: color de fondo, palabra gigante en contorno, beauty shot con fondo transparente,
+     número, nombre, una línea y dos datos REALES del empaque. --sc ajusta el tamaño visual (0.8–1). -->
+<section class="flv" id="productos" aria-label="Pastelato products">
+ <div class="flv-pin">
+  <div class="flv-top"><span class="flv-kick"><span lang="en">Pastelato, product by product</span><span lang="es">Pastelato, producto por producto</span></span><div class="flv-r"><span class="flv-tag"><span lang="en">AI product shots · sample</span><span lang="es">Fotos de producto con IA · muestra</span></span><div class="lang lang-flv" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div></div></div>
+  <article class="fl" style="--bg:#E3EAF7;--dk:#00247C;--sc:1" data-bg="#E3EAF7"><span class="fl-word" aria-hidden="true">CHICHA</span><img class="fl-pack" src="assets/flv-1.webp" alt="Pastelato Chicha gelato cup, 100 g, AI sample" width="900" height="900" decoding="async"><div class="fl-info"><span class="fl-n">01 / 05</span><h2><span lang="en">Chicha</span><span lang="es">Chicha</span></h2><p><span lang="en">The taste of a Venezuelan childhood: creamy, sweet and one of a kind.</span><span lang="es">El sabor de la infancia venezolana: cremoso, dulce y único.</span></p><div class="fl-chips"><span><span lang="en">100 g cup</span><span lang="es">Vasito de 100 g</span></span><span><span lang="en">Creamy</span><span lang="es">Cremoso</span></span></div></div></article>
+  <article class="fl" style="--bg:#FCD9E9;--dk:#540101;--sc:1" data-bg="#FCD9E9"><span class="fl-word" aria-hidden="true">ZAMBA</span><img class="fl-pack" src="assets/flv-2.webp" alt="Pastelato ZambaFrost gelato cup, 100 g, AI sample" width="900" height="900" decoding="async"><div class="fl-info"><span class="fl-n">02 / 05</span><h2><span lang="en">ZambaFrost</span><span lang="es">ZambaFrost</span></h2><p><span lang="en">Fresh, bold and different.</span><span lang="es">Fresco, atrevido y diferente.</span></p><div class="fl-chips"><span><span lang="en">100 g cup</span><span lang="es">Vasito de 100 g</span></span><span><span lang="en">Flavourful</span><span lang="es">Lleno de sabor</span></span></div></div></article>
+  <article class="fl" style="--bg:#FFF1A6;--dk:#B3000A;--sc:1" data-bg="#FFF1A6"><span class="fl-word" aria-hidden="true">CRUNCH</span><img class="fl-pack" src="assets/flv-3.webp" alt="Pastelato CrikriCrunch gelato cup, 100 g, AI sample" width="900" height="900" decoding="async"><div class="fl-info"><span class="fl-n">03 / 05</span><h2><span lang="en">CrikriCrunch</span><span lang="es">CrikriCrunch</span></h2><p><span lang="en">A crunchy texture with an intense flavor.</span><span lang="es">Textura crujiente con sabor intenso.</span></p><div class="fl-chips"><span><span lang="en">100 g cup</span><span lang="es">Vasito de 100 g</span></span><span><span lang="en">Creamy</span><span lang="es">Cremoso</span></span></div></div></article>
+  <article class="fl" style="--bg:#F8DCC4;--dk:#4A2A17;--sc:1" data-bg="#F8DCC4"><span class="fl-word" aria-hidden="true">COCO</span><img class="fl-pack" src="assets/flv-4.webp" alt="Pastelato Cocostcream gelato cup, 100 g, AI sample" width="900" height="900" decoding="async"><div class="fl-info"><span class="fl-n">04 / 05</span><h2><span lang="en">Cocostcream</span><span lang="es">Cocostcream</span></h2><p><span lang="en">Tropical smoothness: coconut at its best.</span><span lang="es">Suavidad tropical: coco en su máxima expresión.</span></p><div class="fl-chips"><span><span lang="en">100 g cup</span><span lang="es">Vasito de 100 g</span></span><span><span lang="en">Creamy</span><span lang="es">Cremoso</span></span></div></div></article>
+  <article class="fl" style="--bg:#F9F5D0;--dk:#00247C;--sc:1" data-bg="#F9F5D0"><span class="fl-word" aria-hidden="true">GLACIER</span><img class="fl-pack" src="assets/flv-5.webp" alt="Pastelato Galaglacier gelato cup, 100 g, AI sample" width="900" height="900" decoding="async"><div class="fl-info"><span class="fl-n">05 / 05</span><h2><span lang="en">Galaglacier</span><span lang="es">Galaglacier</span></h2><p><span lang="en">Elegant, cold and sophisticated.</span><span lang="es">Elegante, frío y sofisticado.</span></p><div class="fl-chips"><span><span lang="en">100 g cup</span><span lang="es">Vasito de 100 g</span></span><span><span lang="en">Creamy</span><span lang="es">Cremoso</span></span></div></div></article>
+  <div class="flv-dots" role="group" aria-label="Products"></div>
+  <span class="flv-cue"><span lang="en">Scroll</span><span lang="es">Desliza</span></span>
+ </div>
+</section>
+
+<!-- MÓDULO 2 · Hero con empaques flotantes: fondo plano del color oscuro, logo de la marca al centro,
+     6 empaques reales que flotan, se arrastran y sueltan partículas del producto al tocarlos. Config en el script "floating-pack hero". -->
+<header class="hero fh" id="fh">
+ <div class="sticker"><span lang="en">Sample made for Pastelato</span><span lang="es">Muestra hecha para Pastelato</span></div>
+ <div class="fh-stage" id="fhstage"></div>
+ <div class="hin">
+  <span class="elogo"><img src="assets/brand-logo.png" alt="Pastelato" width="560" height="315"></span>
+  <p class="fh-love"><span lang="en">We &#10084;&#65038; Pastelato</span><span lang="es">Amamos Pastelato &#10084;&#65038;</span></p>
+  <h1><span lang="en">Dulzura hecha tradición. <em>Now every cup looks as good as it tastes.</em></span><span lang="es">Dulzura hecha tradición. <em>Ahora cada vasito se ve tan rico como sabe.</em></span></h1>
+  <p class="lead"><span lang="en">Pastelato already has the flavor and more than 50 stores in Florida and Texas. Here is how every cup can look just as good on Instacart, DoorDash, Shipt and in every buyer meeting.</span><span lang="es">Pastelato ya tiene el sabor y más de 50 tiendas en Florida y Texas. Así puede verse cada vasito igual de bien en Instacart, DoorDash, Shipt y en cada reunión con compradores.</span></p>
+  <div class="hbtns"><a class="btn" href="#hablemos"><span lang="en">Book 15 minutes</span><span lang="es">Agenda 15 minutos</span></a><a class="btn ghost" href="#listing"><span lang="en">See the sample</span><span lang="es">Ver la muestra</span></a></div>
+  <p class="fh-hint"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg><span lang="en">Psst: grab a cup and drag it, or just tap it.</span><span lang="es">Psst: agarra un vasito y arrástralo, o solo tócalo.</span></p>
+ </div>
+ <span class="ai"><span lang="en">AI sample</span><span lang="es">Muestra con IA</span></span>
+</header>
+
+<!-- MÓDULO 3 · Resultados: 4 paneles de servicio Liquid Glass con íconos SVG animados (texto fijo de Dr.Graphic, solo cambia el lead). -->
+<section class="band" id="resultados">
+ <div class="wrap">
+  <h2><span lang="en">Big-agency results. Startup speed.<br>Adapt to your budget.</span><span lang="es">Resultados de gran agencia. Velocidad de startup.<br>Se adapta a tu presupuesto.</span></h2>
+  <p class="lead" style="margin-top:14px"><span lang="en">Content creation for Pastelato: photos, video, retail listings and brand screens, made with AI workflows and a senior creative team in Doral. Ready in days, with an investment sized for a fast-growing local brand.</span><span lang="es">Creación de contenido para Pastelato: fotos, video, fichas de tienda y pantallas de marca, hechas con flujos de IA y un equipo creativo senior en Doral. Listas en días, con una inversión a la medida de una marca local que crece rápido.</span></p>
+  <div class="nums svcs">
+   <div class="num svc c1"><span class="svi" aria-hidden="true"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="7" y="20" width="34" height="21" rx="3"/><g class="sv-clap"><path d="M7 20l2.5-8.5 32 0L39 20"/><path d="M15 12l-3 8M23 12l-3 8M31 12l-3 8"/></g><path class="sv-play" d="M21 26.5v9l7.5-4.5z" fill="currentColor" stroke="none"/></svg></span><b><span lang="en">Content creation</span><span lang="es">Creación de contenido</span></b><span lang="en">We shape the stories around your brand with value-driven content: social, podcast, photo, video, commercials, audio branding, design and launches.</span><span lang="es">Desarrollamos las narrativas de tu marca con contenido de valor: redes, podcast, foto, video, comerciales, audio branding, diseño y lanzamientos.</span></div>
+   <div class="num svc c2"><span class="svi" aria-hidden="true"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 14h30M9 24h30M9 34h30" opacity=".55"/><circle class="sv-k1" cx="16" cy="14" r="3.6" fill="currentColor"/><circle class="sv-k2" cx="30" cy="24" r="3.6" fill="currentColor"/><circle class="sv-k3" cx="22" cy="34" r="3.6" fill="currentColor"/></svg></span><b><span lang="en">Post-production &amp; VFX</span><span lang="es">Postproducción y efectos</span></b><span lang="en">Color grading, retouching, compositing and motion graphics that make every frame look premium, from ads to in-store screens.</span><span lang="es">Corrección de color, retoque, composición y motion graphics para que cada imagen se vea premium, del anuncio a la pantalla en tienda.</span></div>
+   <div class="num svc c3"><span class="svi" aria-hidden="true"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 17h7l3-5h12l3 5h7v20H8z"/><circle cx="24" cy="26" r="6.5"/><circle class="sv-iris" cx="24" cy="26" r="2.6" fill="currentColor" stroke="none"/><circle class="sv-flash" cx="36" cy="21" r="1.6" fill="currentColor" stroke="none"/><g class="sv-burst"><path d="M40 8l2-3M44 12l3-1M36 6l0-3"/></g></svg></span><b><span lang="en">Performance product photography</span><span lang="es">Fotografía de producto de alto rendimiento</span></b><span lang="en">High-volume product shoots with fast, competitive turnaround: packshots, served shots and lifestyle images, sized for every retailer.</span><span lang="es">Fotografiamos alto volumen de productos con entregas rápidas y competitivas: packshots, fotos servidas y lifestyle, al tamaño de cada cadena.</span></div>
+   <div class="num svc c4"><span class="svi" aria-hidden="true"><svg viewBox="0 0 48 48" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 9h6"/><rect class="sv-qr" x="19" y="15" width="10" height="10" rx="1.5" opacity=".7"/><path class="sv-scan" d="M18 17h12"/><circle class="sv-tap" cx="24" cy="33" r="3"/></svg></span><b><span lang="en">Digital interactive products</span><span lang="es">Productos digitales interactivos</span></b><span lang="en">Shoppable recipes, apps, in-store screens, QR experiences and 3D or AR product views that engage shoppers.</span><span lang="es">Recetas comprables, apps, pantallas en tienda, experiencias con QR y vistas 3D o de realidad aumentada que conectan con tus clientes.</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- MÓDULO 4 · Galería de tienda antes / después (estilo Walmart): miniaturas, flechas, Hoy | Rediseño.
+     Imágenes y textos en el script "retail gallery". Las capturas de "Hoy" son reales y con fecha. -->
+<section class="band" id="listing" style="background:var(--pale)">
+ <div class="wrap">
+  <h2><span lang="en">Your retail gallery, rebuilt.</span><span lang="es">Tu galería de tienda, rehecha.</span></h2>
+  <p class="lead" style="margin-top:14px"><span lang="en">We looked at how Chicha, your signature flavor, shows up online. On Shipt, the Chicha pint shows a ZambaFrost photo. On DoorDash, the cup says “Image coming soon”. On Instacart, the same flavor appears under two different names. Tap Today, then Redesign.</span><span lang="es">Revisamos cómo aparece Chicha, tu sabor emblema, en línea. En Shipt, la pinta de Chicha muestra la foto de ZambaFrost. En DoorDash, el vasito dice “Image coming soon”. En Instacart, un mismo sabor aparece con dos nombres distintos. Toca Hoy y luego Rediseño.</span></p>
+  <p class="srcs"><span lang="en">See it yourself (checked December 12, 2026):</span><span lang="es">Compruébalo (revisado el 12 de diciembre de 2026):</span> <a href="https://www.shipt.com/shop/products/2ec1f63e-801d-11f0-aacf-2b0824736826" target="_blank" rel="noopener">Shipt &#8599;</a> · <a href="https://pastelato.com/" target="_blank" rel="noopener"><span lang="en">Your product page</span><span lang="es">Tu página del producto</span> &#8599;</a></p>
+  <div class="pdp">
+   <div class="pdp-top"><span class="pdp-tag"><span lang="en">Listing preview · not a live page</span><span lang="es">Vista previa de ficha · no es una página real</span></span>
+    <div class="tog" role="tablist" aria-label="Before or after"><button role="tab" data-m="b" aria-selected="false"><span lang="en">Today</span><span lang="es">Hoy</span></button><button role="tab" data-m="a" aria-selected="true"><span lang="en">Redesign</span><span lang="es">Rediseño</span></button></div></div>
+   <div class="pdp-body">
+    <div class="thumbs" id="thumbs"></div>
+    <div class="stage"><span class="plat" id="pplat" hidden></span><img id="pimg" alt=""><button class="nav prev" aria-label="Previous image">&#8249;</button><button class="nav next" aria-label="Next image">&#8250;</button><span class="count" id="pcount"></span></div>
+    <div class="pinfo">
+     <p class="brand">PASTELATO</p>
+     <h3>Chicha Gelato · 100 g</h3>
+     <p class="cap" id="pcap"></p>
+     <ul>
+      <li lang="en">1200 × 1200 px, square, ready for Instacart, DoorDash, Shipt and your own site</li><li lang="es">1200 × 1200 px, cuadradas, listas para Instacart, DoorDash, Shipt y tu propia web</li>
+      <li lang="en">Real pack art, never redrawn by AI</li><li lang="es">El arte real del empaque, nunca redibujado con IA</li>
+      <li lang="en">Built from Pastelato's own colors</li><li lang="es">Hecha con los colores propios de Pastelato</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- MÓDULO 5 · Contenido que vende: 3 datos + 4 fotos lifestyle (momentos de consumo) + botón. -->
+<section class="band" style="background:#FFF6D1">
+ <div class="wrap">
+  <h2><span lang="en">Content that sells, delivered fast</span><span lang="es">Contenido que vende, entregado rápido</span></h2>
+  <p class="lead" style="margin-top:14px"><span lang="en">We pair studio craft with AI production to give Pastelato retail-ready images, video and pages in days, not weeks, for a fraction of what a traditional agency charges.</span><span lang="es">Unimos oficio de estudio y producción con IA para darle a Pastelato imágenes, video y páginas listas para tienda en días, no semanas, por una fracción de lo que cobra una agencia tradicional.</span></p>
+  <div class="facts">
+   <div class="fact"><h3><span lang="en">Days, not weeks</span><span lang="es">Días, no semanas</span></h3><p lang="en">A full image set per product, sized and named to each retailer's spec. A new region or a new retailer never waits on content.</p><p lang="es">Un set completo de imágenes por producto, con el tamaño y nombre que pide cada cadena. Una región o cadena nueva nunca espera por contenido.</p></div>
+   <div class="fact"><h3><span lang="en">Retail-grade quality</span><span lang="es">Calidad de cadena</span></h3><p lang="en">Real pack art, accurate labels and nutrition panels, and served shots that make people hungry.</p><p lang="es">Arte real del empaque, etiquetas y tablas nutricionales correctas, y fotos servidas que abren el apetito.</p></div>
+   <div class="fact"><h3><span lang="en">One team, every channel</span><span lang="es">Un equipo, todos los canales</span></h3><p lang="en">Product photos, video, social, sell sheets and pages from one studio in Doral, in English and Spanish.</p><p lang="es">Fotos de producto, video, redes, sell sheets y páginas desde un estudio en Doral, en inglés y español.</p></div>
+  </div>
+  <div class="looks">
+   <figure class="look"><img src="assets/look-1.jpg" alt="Pastelato gelato cups pulled from a cooler on a Miami beach, AI sample" loading="lazy"><figcaption><span lang="en">Beach day in Miami</span><span lang="es">Día de playa en Miami</span></figcaption></figure>
+   <figure class="look"><img src="assets/look-2.jpg" alt="A Pastelato pint shared on the couch during movie night, AI sample" loading="lazy"><figcaption><span lang="en">Movie night on the couch</span><span lang="es">Noche de película en el sofá</span></figcaption></figure>
+   <figure class="look"><img src="assets/look-3.jpg" alt="Pastelato gelato served at a Sunday family table, AI sample" loading="lazy"><figcaption><span lang="en">Sunday family dessert</span><span lang="es">Sobremesa de domingo en familia</span></figcaption></figure>
+   <figure class="look"><img src="assets/look-4.jpg" alt="A Pastelato gelato cup enjoyed on an afternoon break at the office, AI sample" loading="lazy"><figcaption><span lang="en">Afternoon treat at the office</span><span lang="es">Antojo de media tarde en la oficina</span></figcaption></figure>
+  </div>
+  <p class="center" style="margin-top:26px"><a class="btn" href="#hablemos"><span lang="en">Book 15 minutes</span><span lang="es">Agenda 15 minutos</span></a></p>
+ </div>
+</section>
+
+<!-- MÓDULO 6 · Video de líneas servidas: un solo MP4 con transiciones suaves (nunca cortes secos), botones que saltan a cada línea (data-t = segundo). -->
+<section class="band serve">
+ <div class="wrap center">
+  <h2><span lang="en">Three flavors, served</span><span lang="es">Tres sabores, servidos</span></h2>
+  <p class="lead" style="margin-top:14px"><span lang="en">A served hero for every product line: warm, real, ready for your site, retailer pages and ads.</span><span lang="es">Una foto servida para cada línea: cálida, real, lista para tu web, las páginas de las tiendas y anuncios.</span></p>
+  <div class="vbox"><video id="lines" src="assets/lines.mp4" poster="assets/lines.jpg" muted loop playsinline preload="metadata" aria-label="Pastelato Chicha, ZambaFrost and CrikriCrunch gelato served from their cups, AI clip"></video><span class="ai"><span lang="en">AI clip</span><span lang="es">Clip con IA</span></span></div>
+  <div class="chips" id="chips" role="group" aria-label="Choose a product line">
+   <button type="button" data-t="0" aria-pressed="true"><span lang="en">Chicha</span><span lang="es">Chicha</span></button>
+   <button type="button" data-t="4" aria-pressed="false"><span lang="en">ZambaFrost</span><span lang="es">ZambaFrost</span></button>
+   <button type="button" data-t="8" aria-pressed="false"><span lang="en">CrikriCrunch</span><span lang="es">CrikriCrunch</span></button>
+  </div>
+ </div>
+</section>
+
+<!-- MÓDULO 7 · Banda de anuncio: imagen ancha en escritorio y vertical en móvil, panel de vidrio con mensaje. -->
+<section class="ad" aria-labelledby="adh">
+ <picture><source media="(max-width:900px)" srcset="assets/ad-tall.jpg"><img src="assets/ad-wide.jpg" alt="Pastelato gelato cups and pints in a store freezer, AI sample" width="1600" height="900" loading="lazy"></picture>
+ <div class="adtxt">
+  <h2 id="adh"><span lang="en">New store in Texas? Your content is already there.</span><span lang="es">¿Tienda nueva en Texas? Tu contenido ya está listo.</span></h2>
+  <p lang="en">Every new store gets the same photos, listings and shelf screens from day one, in English and Spanish.</p><p lang="es">Cada tienda nueva recibe desde el primer día las mismas fotos, fichas y pantallas de anaquel, en inglés y en español.</p>
+  <a class="btn" href="#hablemos"><span lang="en">Book 15 minutes</span><span lang="es">Agenda 15 minutos</span></a>
+ </div>
+</section>
+
+<!-- MÓDULO 8 · Servicios: 6 tarjetas con muestra hecha para la marca + tarjeta ancha UGC (norma fija). -->
+<section class="band" id="servicios" style="background:var(--pale)">
+ <div class="wrap">
+  <h2><span lang="en">Everything your products need to sell</span><span lang="es">Todo lo que tus productos necesitan para vender</span></h2>
+  <p class="lead" style="margin-top:14px"><span lang="en">One studio, minutes from you. Each card shows a sample made for Pastelato.</span><span lang="es">Un estudio a minutos de ti. Cada tarjeta muestra una muestra hecha para Pastelato.</span></p>
+  <p class="note" style="margin-top:10px;font-size:13px;color:var(--soft)"><span lang="en">Samples made with AI from Pastelato's public product images, to show the direction. Final work uses real photography of your packs and label data you approve.</span><span lang="es">Muestras hechas con IA a partir de las imágenes públicas de los productos de Pastelato, para mostrar la dirección. El trabajo final usa fotografía real de tus empaques y los datos de etiqueta que apruebes.</span></p>
+  <div class="grid">
+   <!-- Tarjeta 1: fichas para tienda. Opcional: vista 3D del empaque real (ver modules/). -->
+   <article class="card"><div class="media"><img src="assets/pdp-1.jpg" alt="Redesigned listing image: Pastelato Chicha cup on white, AI sample" loading="lazy" style="object-fit:contain;background:#fff"></div><div class="body"><h3><span lang="en">Retail-ready listings</span><span lang="es">Fichas listas para tienda</span></h3><p lang="en">Front, back, ingredients, nutrition and a served shot for every SKU, starting with Chicha, your signature flavor.</p><p lang="es">Frente, reverso, ingredientes, tabla nutricional y foto servida por cada producto, empezando por Chicha, tu sabor emblema.</p></div></article>
+   <article class="card"><div class="media"><video class="auto" src="assets/servida-loop.mp4" poster="assets/servida-loop.jpg" muted loop playsinline preload="metadata" aria-label="A scoop of Pastelato ZambaFrost gelato served from its cup, AI sample"></video></div><div class="body"><h3><span lang="en">Served photography for every region</span><span lang="es">Fotos servidas para cada región</span></h3><p lang="en">Each flavor served the way people enjoy it: a scoop from the cup, a pint to share, ready for every app and every new store.</p><p lang="es">Cada sabor servido como se disfruta: una bola del vasito, una pinta para compartir, listos para cada app y cada tienda nueva.</p></div></article>
+   <article class="card"><div class="media"><div class="slides" id="ix"><img class="on" src="assets/ix-promo.jpg" alt="Shopper's phone showing a Pastelato promo in the aisle, AI sample"><img src="assets/ix-buyers.jpg" alt="Buyer reviewing a Pastelato sell sheet on a laptop, AI sample" loading="lazy"><img src="assets/ix-recipe.jpg" alt="Tablet with a Pastelato recipe, AI sample" loading="lazy"><img src="assets/ix-media.jpg" alt="Monitor showing a Pastelato media kit, AI sample" loading="lazy"><img src="assets/ix-shelf.jpg" alt="Store aisle with Pastelato products and a shelf screen, AI sample" loading="lazy"></div><div class="dots" id="ixd"></div></div><div class="body"><h3><span lang="en">Buyer presentations and in-store screens</span><span lang="es">Presentaciones para compradores y pantallas en tienda</span></h3><p lang="en">Sell sheets, buyer decks, promos and shelf screens, plus recipes and a media kit, ready for each new region.</p><p lang="es">Sell sheets, presentaciones para compradores, promos y pantallas de anaquel, más recetas y kit de prensa, listos para cada región nueva.</p></div></article>
+   <article class="card"><div class="media"><video class="auto" src="assets/social-loop.mp4" poster="assets/social-loop.jpg" muted loop playsinline preload="metadata" aria-label="Pastelato social post with gelato cups, AI sample"></video></div><div class="body"><h3><span lang="en">Social content that matches your shelf</span><span lang="es">Contenido para redes a la altura de tu anaquel</span></h3><p lang="en">Cleaner, more appetizing posts and short clips that keep your voice and your followers engaged.</p><p lang="es">Publicaciones y clips más limpios y apetitosos que mantienen tu voz y a tus seguidores.</p></div></article>
+   <article class="card"><div class="media"><video src="assets/lines.mp4" poster="assets/lines.jpg" muted loop playsinline preload="metadata" class="auto" aria-label="Pastelato Chicha, ZambaFrost and CrikriCrunch gelato served from their cups, AI clip"></video></div><div class="body"><h3><span lang="en">Short video for ads and reels</span><span lang="es">Video corto para anuncios y reels</span></h3><p lang="en">Vertical and horizontal clips for every product line, with captions in English and Spanish, sized for each platform.</p><p lang="es">Clips verticales y horizontales para cada línea, con subtítulos en inglés y español, al tamaño de cada plataforma.</p></div></article>
+   <article class="card"><div class="media aud" role="img" aria-label="Pastelato logo above a moving sound waveform and a microphone, representing audio branding and podcasts"><img class="alogo" src="assets/brand-logo.png" alt="Pastelato"><div class="arow"><svg class="mic" viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7" fill="var(--dark)"/><path d="M11 22a13 13 0 0 0 26 0" fill="none" stroke="var(--dark)" stroke-width="3" stroke-linecap="round"/><path d="M24 35v7M17 42h14" stroke="var(--dark)" stroke-width="3" stroke-linecap="round"/></svg><div class="wave" aria-hidden="true"><i style="--h:0.35;--d:0.0s"></i><i style="--h:0.6;--d:0.15s"></i><i style="--h:0.9;--d:0.3s"></i><i style="--h:0.55;--d:0.45s"></i><i style="--h:0.75;--d:0.1s"></i><i style="--h:1;--d:0.25s"></i><i style="--h:0.5;--d:0.4s"></i><i style="--h:0.8;--d:0.05s"></i><i style="--h:0.4;--d:0.35s"></i><i style="--h:0.95;--d:0.2s"></i><i style="--h:0.6;--d:0.5s"></i><i style="--h:0.3;--d:0.12s"></i><i style="--h:0.7;--d:0.28s"></i><i style="--h:0.85;--d:0.42s"></i><i style="--h:0.45;--d:0.08s"></i><i style="--h:0.65;--d:0.33s"></i></div></div><span class="atag"><span lang="en">Sonic logo · Live · Podcast</span><span lang="es">Logo sonoro · Live · Podcast</span></span></div><div class="body"><h3><span lang="en">Audio branding and podcast strategy</span><span lang="es">Audio branding y estrategia de podcast</span></h3><p lang="en">A sonic logo, jingles, live streams, branded playlists and a podcast: an audio strategy that reaches shoppers beyond the screen.</p><p lang="es">Logo sonoro, jingles, live streams, playlists de marca y un podcast: una estrategia de audio que conecta con tus clientes más allá de la pantalla.</p></div></article>
+   <!-- Tarjeta ancha UGC con avatar virtual: NORMA FIJA en todas las marcas, igual que Kiosco.
+        Guion Hook / Swap / Where para el comprador estadounidense general, video 9:16 con 2 stickers,
+        fila de 4 looks de la MISMA creadora. Siempre se indica que es IA. -->
+   <article class="card wide ugcc">
+    <div class="ugl">
+     <h3><span lang="en">UGC strategy with virtual avatars</span><span lang="es">Estrategia UGC con avatares virtuales</span></h3>
+     <p class="ugsub"><span lang="en">Scripts for the mainstream U.S. shopper, not only Latino audiences</span><span lang="es">Guiones para el comprador general de EE. UU., no solo para el público latino</span></p>
+     <ul class="ugli">
+      <li lang="en">Creator-style vertical videos with AI avatars, no casting or shoots</li><li lang="es">Videos verticales estilo creador con avatares de IA, sin casting ni rodajes</li>
+      <li lang="en">English and Spanish versions of every video, sized for Reels, TikTok and retail media ads</li><li lang="es">Versión en inglés y en español de cada video, al tamaño de Reels, TikTok y anuncios en tiendas</li>
+      <li lang="en">Many hooks tested fast; we scale the ones that win</li><li lang="es">Muchos ganchos probados rápido; escalamos los que funcionan</li>
+     </ul>
+     <div class="plan">
+      <p class="pnote"><span lang="en">Sample: “Swap your pint”, in English. Tap the video to play.</span><span lang="es">Muestra: “Cambia tu pinta”, en inglés. Toca el video para verlo.</span></p>
+      <div class="pl"><b lang="en">Hook.</b><b lang="es">Gancho.</b> <span lang="en">“Bored of plain vanilla?”</span><span lang="es">“¿Aburrido de la vainilla de siempre?”</span></div>
+      <div class="pl"><b lang="en">Swap.</b><b lang="es">Cambio.</b> <span lang="en">The usual vanilla pint → Pastelato Chicha, the creamy gelato that tastes like a Venezuelan childhood.</span><span lang="es">La pinta de vainilla de siempre → Chicha de Pastelato, el gelato cremoso con sabor a infancia venezolana.</span></div>
+      <div class="pl"><b lang="en">Where.</b><b lang="es">Dónde.</b> <span lang="en">“Find it in Florida at Winn-Dixie, Key Food and 7-Eleven.”</span><span lang="es">“Encuéntralo en Florida en Winn-Dixie, Key Food y 7-Eleven.”</span></div>
+      <p class="pnote" style="font-size:14px"><span lang="en">Next hooks in the series: the beach-bag dessert, the movie-night pint, the after-dinner treat.</span><span lang="es">Próximos ganchos de la serie: el postre para la playa, la pinta de la noche de película, el dulce de la sobremesa.</span></p>
+      <div class="lks" id="lks" hidden>
+       <p class="pnote" style="font-weight:700;font-size:13px"><span lang="en">Same creator, a new look for every moment (AI samples):</span><span lang="es">La misma creadora, un look nuevo para cada momento (muestras con IA):</span></p>
+       <div class="lk">
+        <figure><img data-src="assets/ugc-look-1.jpg" alt="The same creator with a Pastelato cup on a beach day, AI sample"><figcaption><span lang="en">Beach day</span><span lang="es">Día de playa</span></figcaption></figure>
+        <figure><img data-src="assets/ugc-look-2.jpg" alt="The same creator with a Pastelato cup on an office break, AI sample"><figcaption><span lang="en">Office break</span><span lang="es">Pausa en la oficina</span></figcaption></figure>
+        <figure><img data-src="assets/ugc-look-3.jpg" alt="The same creator sharing a Pastelato pint on movie night, AI sample"><figcaption><span lang="en">Movie night</span><span lang="es">Noche de película</span></figcaption></figure>
+        <figure><img data-src="assets/ugc-look-4.jpg" alt="The same creator serving Pastelato at a family dinner, AI sample"><figcaption><span lang="en">Family dinner</span><span lang="es">Cena en familia</span></figcaption></figure>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="ugcv">
+     <video src="assets/ugc.mp4" poster="assets/ugc.jpg" playsinline preload="metadata" aria-label="AI-generated creator swapping a vanilla pint for Pastelato Chicha gelato, sample"></video>
+     <span class="ov"><b>NEW FAVORITE SCOOP</b></span>
+     <span class="ov2"><i><span lang="en">Small-batch gelato</span><span lang="es">Gelato en pequeños lotes</span></i><i><span lang="en">Made in Miami</span><span lang="es">Hecho en Miami</span></i></span>
+     <span class="play" aria-hidden="true">▶</span>
+     <span class="disc"><span lang="en">AI-generated creator · sample</span><span lang="es">Creadora generada con IA · muestra</span></span>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- MÓDULO 9 · Quién está detrás: José Alejandro + video corto de él trabajando con los productos de la marca
+     (cuadros iniciales aprobados primero), insignias Credly verificadas, sellos y 3 pasos. Texto fijo de Dr.Graphic. -->
+<section class="band" style="background:var(--mid)">
+ <div class="wrap about">
+  <div>
+   <img class="drg" src="assets/drg-logo.png" alt="Dr.Graphic">
+   <h2><span lang="en">Who's behind this</span><span lang="es">Quién está detrás</span></h2>
+   <div class="whov"><video class="auto" src="assets/drg-video.mp4" poster="assets/drg-video.jpg" muted loop playsinline preload="metadata" aria-label="José Alejandro Amin of Dr.Graphic at work with Pastelato products, AI sample"></video><span class="ai"><span lang="en">AI sample</span><span lang="es">Muestra con IA</span></span><div class="creds">
+    <a href="https://www.credly.com/badges/dc1f15c5-733f-4e48-bc02-c2fd510d6b86" target="_blank" rel="noopener" title="Autodesk Certified Professional, Maya, on Credly"><img src="assets/badge-autodesk-maya.png" alt="Autodesk Certified Professional, Maya"></a>
+    <a href="https://www.credly.com/badges/733ce956-2a5a-4425-bfef-a136981f2f0e" target="_blank" rel="noopener" title="Adobe Certified Expert, Photoshop CC, on Credly"><img src="assets/badge-adobe-ace-ps.png" alt="Adobe Certified Expert, Photoshop CC"></a>
+    <a href="https://www.credly.com/badges/ce558815-8e3d-4fc5-8bf0-dde927aa13d7" target="_blank" rel="noopener" title="Adobe Certified Expert, Dreamweaver CC, on Credly"><img src="assets/badge-adobe-ace-dw.png" alt="Adobe Certified Expert, Dreamweaver CC"></a>
+    <a class="cv" href="https://www.credly.com/users/ale-amin/badges" target="_blank" rel="noopener"><span lang="en">Verified on Credly</span><span lang="es">Verificado en Credly</span></a>
+   </div></div>
+   <p class="lead" style="margin-top:14px"><span lang="en">I am <b>José Alejandro Amin</b>, creative director, musician, and founder of <a class="mau" href="https://drgraphic.com" target="_blank" rel="noopener">Dr.Graphic</a>. For more than 25 years I've led design, product imagery, video and digital production for brands, and trained thousands of creative professionals. Today I also teach generative AI production at <a class="mau" href="https://maufl.edu/executive-training-education/ai-professional-creator/" target="_blank" rel="noopener">Millennia Atlantic University</a>.</span><span lang="es">Soy <b>José Alejandro Amin</b>, director creativo, músico y fundador de <a class="mau" href="https://drgraphic.com" target="_blank" rel="noopener">Dr.Graphic</a>. Por más de 25 años he dirigido diseño, imagen de producto, video y producción digital para marcas, y he formado a miles de profesionales creativos. Hoy también enseño producción con IA generativa en <a class="mau" href="https://maufl.edu/executive-training-education/ai-professional-creator/" target="_blank" rel="noopener">Millennia Atlantic University</a>.</span></p>
+  </div>
+  <div>
+   <p class="lead"><span lang="en">We already prepare retail-ready product images for food brands here in Doral. Studio craft plus AI means very fast turnaround at highly competitive prices.</span><span lang="es">Ya preparamos imágenes de producto listas para tienda para marcas de alimentos aquí en Doral. Oficio de estudio más IA significa entregas muy rápidas a precios muy competitivos.</span></p>
+   <div class="seals"><span class="seal">Adobe Certified Instructor</span><span class="seal">Adobe Certified Expert</span><span class="seal">Autodesk Certified Professional</span><span class="seal">Apple Certified Pro</span></div>
+   <div class="steps">
+    <div class="step"><p lang="en"><b>15-minute call.</b> You tell us which products, retailers and regions matter most right now.</p><p lang="es"><b>Llamada de 15 minutos.</b> Nos dices qué productos, cadenas y regiones importan más ahora.</p></div>
+    <div class="step"><p lang="en"><b>Shoot or create.</b> In our studio or with your packs and AI, always to each retailer's spec.</p><p lang="es"><b>Fotografiar o crear.</b> En nuestro estudio o con tus empaques e IA, siempre al formato de cada cadena.</p></div>
+    <div class="step"><p lang="en"><b>Delivered ready to upload.</b> Files named and sized for every retailer and your site.</p><p lang="es"><b>Entregado listo para subir.</b> Archivos con nombre y tamaño para cada cadena y tu web.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- MÓDULO 10 · Cierre y contacto (correo, WhatsApp, drgraphic.com). -->
+<section class="band close" id="hablemos">
+ <div class="wrap">
+  <h2>¿Hablamos?</h2>
+  <p class="lead"><span lang="en">You bring the flavor of home. We make sure every shopper can see it.</span><span lang="es">Ustedes ponen el sabor de casa. Nosotros hacemos que cada comprador lo vea.</span></p>
+  <a class="btn" href="mailto:info@drgraphic.com?subject=Pastelato%20x%20Dr.Graphic"><span lang="en">Book 15 minutes</span><span lang="es">Agenda 15 minutos</span></a>
+  <div class="contact"><span>José Alejandro Amin · Dr.Graphic</span><a href="mailto:info@drgraphic.com">info@drgraphic.com</a><a href="https://wa.me/13059248627?text=Hi%20Jos%C3%A9%2C%20I%20saw%20the%20Dr.Graphic%20proposal%20for%20Pastelato%20and%20I%27d%20like%20to%20talk." target="_blank" rel="noopener">WhatsApp (305) 924-8627</a><a href="https://drgraphic.com">drgraphic.com</a></div>
+  <a class="drgw" href="https://drgraphic.com"><img src="assets/drg-logo.png" alt="Dr.Graphic"></a>
+ </div>
+</section>
+<footer><span lang="en">A proposal prepared by Dr.Graphic for Pastelato Gelato. Pastelato is a trademark of its owner. This page is not affiliated with or endorsed by Pastelato Gelato.</span><span lang="es">Una propuesta preparada por Dr.Graphic para Pastelato Gelato. Pastelato es una marca de su dueño. Esta página no está afiliada ni respaldada por Pastelato Gelato.</span></footer>
+
+<a class="wa" href="https://wa.me/13059248627?text=Hi%20Jos%C3%A9%2C%20I%20saw%20the%20Dr.Graphic%20proposal%20for%20Pastelato%20and%20I%27d%20like%20to%20talk." target="_blank" rel="noopener" aria-label="Chat with Dr.Graphic on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.8 9.9 5.1 16 5.1S27 9.8 27 15.8s-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+/* language */
+(()=>{const set=l=>{document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.title=l==='es'?'Propuesta para Pastelato Gelato':'A proposal for Pastelato Gelato';try{localStorage.setItem('pastelatoLang',l)}catch(e){}if(window.pdpCap)pdpCap()};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
+let s=null;try{s=localStorage.getItem('pastelatoLang')}catch(e){}const q=new URLSearchParams(location.search).get('lang');set(q==='es'||q==='en'?q:(s||'en'))})();
+/* video fallback: MP4 (H.264) first, WebM (VP9) if MP4 can't play, poster if nothing plays */
+(()=>{const t=document.createElement('video');const mp4ok=!!t.canPlayType('video/mp4; codecs="avc1.640028"'),webmok=!!t.canPlayType('video/webm; codecs="vp9"');
+const swap=v=>{const s=v.getAttribute('src')||'';if(/\.mp4(\?|$)/.test(s)&&webmok&&!v.dataset.fb){v.dataset.fb='webm';v.setAttribute('src',s.replace(/\.mp4(\?|$)/,'.webm$1'));v.load();if(v.dataset.want)v.play().catch(()=>{});return}
+ if(v.dataset.fb!=='poster'){v.dataset.fb='poster';v.removeAttribute('src');v.load()}};
+document.querySelectorAll('video').forEach(v=>{if(!mp4ok&&webmok)swap(v);v.addEventListener('error',()=>swap(v));
+ const p=v.play.bind(v);v.play=function(){v.dataset.want=1;const r=p();clearTimeout(v._st);v._st=setTimeout(()=>{if(v.readyState<3&&!v.paused&&!v.dataset.fb)swap(v)},8000);return r};if(v.error)swap(v)});
+/* play only when visible */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.25});
+document.querySelectorAll('video.auto,#lines').forEach(v=>io.observe(v))})();
+/* retail gallery */
+(()=>{/* GALERÍA DE TIENDA: A = rediseño (6 imágenes 1200x1200 + miniaturas *t.jpg de 150px), B = cómo se ve hoy (6 capturas reales de cada tienda). */
+const A=['assets/pdp-1.jpg','assets/pdp-2.jpg','assets/pdp-3.jpg','assets/pdp-4.jpg','assets/pdp-5.jpg','assets/pdp-6.jpg'],B=['assets/pdp-before.jpg','assets/pdp-b2.jpg','assets/pdp-b3.jpg','assets/pdp-b4.jpg','assets/pdp-b5.jpg','assets/pdp-b6.jpg'];
+const BP={en:['Your site','Shipt','DoorDash','DoorDash','Instacart','Instacart'],es:['Tu web','Shipt','DoorDash','DoorDash','Instacart','Instacart']};
+const CA={en:['Main image: the real pack, large, on pure white with a soft shadow','Served: what to do with it, in one look','Appetite: a scoop of Chicha, up close','Moment: who eats it and when','Family: the product line, side by side','Ingredients and nutrition, built from your label data'],es:['Imagen principal: el empaque real, grande, sobre blanco puro con sombra suave','Servido: qué hacer con él, de un vistazo','Antojo: una bola de Chicha, de cerca','Momento: quién lo come y cuándo','Familia: la línea de productos, lado a lado','Ingredientes y nutrición, hechos con los datos de tu etiqueta']};
+const CB={en:['Your homepage: a stock cone instead of your own cup','Chicha pint shown with the ZambaFrost photo, no brand name','Chicha cup: “Image coming soon”, no brand name','ZambaFrost pint: no photo, no brand name','One flavor, two names: “Cocostcream Ice Cream” and “Coconut Cream Gelato”','“Zamba Frost” here, “ZambaFrost” on your cup'],es:['Tu portada: un cono de archivo en lugar de tu vasito','La pinta de Chicha sale con la foto de ZambaFrost y sin marca','Vasito de Chicha: “Image coming soon” y sin marca','Pinta de ZambaFrost: sin foto y sin marca','Un sabor, dos nombres: “Cocostcream Ice Cream” y “Coconut Cream Gelato”','“Zamba Frost” aquí, “ZambaFrost” en tu vasito']};
+let mode='a',i=0;const img=document.getElementById('pimg'),th=document.getElementById('thumbs'),cap=document.getElementById('pcap'),cnt=document.getElementById('pcount');
+const L=()=>mode==='a'?A:B;
+const plat=document.getElementById('pplat');
+window.pdpCap=()=>{const l=document.documentElement.lang==='es'?'es':'en';cap.textContent=(mode==='a'?CA:CB)[l][i];img.alt=cap.textContent;plat.hidden=mode==='a';plat.textContent=mode==='a'?'':BP[l][i];th.querySelectorAll('small').forEach((m,k)=>m.textContent=BP[l][k])};
+const show=n=>{const s=L();i=(n+s.length)%s.length;img.src=s[i];cnt.textContent=(i+1)+' / '+s.length;th.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i));pdpCap()};
+const build=()=>{th.innerHTML=L().map((s,k)=>`<button type="button" aria-label="Image ${k+1}"><img src="${s.replace('.jpg','t.jpg')}" alt="">${mode==='b'?'<small></small>':''}</button>`).join('');th.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>show(k));show(0)};
+document.querySelectorAll('.tog button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.tog button').forEach(x=>x.setAttribute('aria-selected',x===b));build()});
+document.querySelector('.nav.prev').onclick=()=>show(i-1);document.querySelector('.nav.next').onclick=()=>show(i+1);build()})();
+/* product line chips */
+(()=>{const v=document.getElementById('lines'),bs=[...document.querySelectorAll('#chips button')];
+bs.forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{})});
+v.addEventListener('timeupdate',()=>{let k=0;bs.forEach((b,j)=>{if(v.currentTime>=+b.dataset.t-.05)k=j});bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k))})})();
+/* brand screens slider */
+(()=>{const box=document.getElementById('ix'),ims=[...box.querySelectorAll('img')],d=document.getElementById('ixd');let i=0,t;
+d.innerHTML=ims.map((_,k)=>`<button type="button" aria-label="Screen ${k+1}"${k?'':' class="on"'}></button>`).join('');const ds=[...d.children];
+const go=n=>{i=(n+ims.length)%ims.length;ims.forEach((m,k)=>m.classList.toggle('on',k===i));ds.forEach((b,k)=>b.classList.toggle('on',k===i))};
+const run=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),3200)};
+ds.forEach((b,k)=>b.onclick=()=>{go(k);run()});run()})();
+/* UGC module: tap to play; looks row shows once its four images exist */
+(()=>{const w=document.querySelector('.ugcv');if(!w)return;const v=w.querySelector('video');
+v.addEventListener('playing',()=>w.classList.add('on'));v.addEventListener('pause',()=>w.classList.remove('on'));v.addEventListener('ended',()=>{w.classList.remove('on');v.currentTime=0});
+w.addEventListener('click',()=>v.paused?v.play().catch(()=>{}):v.pause());
+const ims=[...document.querySelectorAll('#lks img')];let ok=0;ims.forEach(im=>{const t=new Image();t.onload=()=>{im.src=im.dataset.src;if(++ok===ims.length)document.getElementById('lks').hidden=false};t.src=im.dataset.src})})();
+/* product scroll header: pinned only when the browser supports it and motion is welcome */
+(()=>{const s=document.getElementById('productos');if(!s)return;
+const items=[...s.querySelectorAll('.fl')],n=items.length,dots=s.querySelector('.flv-dots');
+const ok=window.CSS&&CSS.supports('position','sticky')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!ok)return;
+s.style.setProperty('--n',n);s.classList.add('on');
+const fit=()=>{items.forEach(it=>{const w=it.querySelector('.fl-word');w.style.setProperty('--fs','100px');const r=w.scrollWidth/100;w.style.setProperty('--fs',Math.min(innerWidth*.92/r,innerHeight*.42)+'px')})};
+const nm=it=>{const h=it.querySelector('h2 [lang="'+(document.documentElement.lang||'en')+'"]');return (h||it.querySelector('h2')).textContent};
+dots.innerHTML=items.map(it=>`<button type="button" aria-label="${nm(it)}"></button>`).join('');
+const db=[...dots.children];let cur=-1;
+const seg=()=>innerHeight*.7,HOLD=.3;
+items.forEach((it,i)=>it.style.zIndex=i+1);
+const tick=()=>{const y=Math.max(0,-s.getBoundingClientRect().top),S=seg();let c=0;
+  items.forEach((it,i)=>{if(!i)return;const r=Math.max(0,Math.min(1,(y-(i-1)*S-HOLD*S)/((1-HOLD)*S)));
+    it.style.setProperty('--cut',((1-r)*100).toFixed(2)+'%');if(r>=.5)c=i});
+  if(c!==cur){items.forEach((it,j)=>it.setAttribute('aria-hidden',j!==c));db.forEach((b,j)=>b.setAttribute('aria-current',j===c));cur=c}
+  s.classList.toggle('moved',y>20)};
+db.forEach((b,i)=>b.addEventListener('click',()=>{scrollTo({top:s.getBoundingClientRect().top+scrollY+(i?(i-1)*seg()+seg():0)+2,behavior:'smooth'})}));
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+addEventListener('resize',()=>{fit();tick()});
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{fit();tick();db.forEach((d,i)=>d.setAttribute('aria-label',nm(items[i])))},60)));
+fit();tick();if(document.fonts)document.fonts.ready.then(fit);
+})();
+/* reveal on scroll */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const all=[...document.querySelectorAll('.band .wrap > *, .num, .look, .fact, .card, .step')].filter(el=>!el.matches('script,style')&&!el.closest('header'));
+const els=all.filter(el=>!all.some(o=>o!==el&&el.contains(o)));
+let n=0;els.forEach(el=>{el.classList.add('rv');el.style.setProperty('--rr',(n++%2?1.25:-1.25)+'deg')});
+const io=new IntersectionObserver(es=>{let i=0;es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach(e=>{const el=e.target;el.style.setProperty('--rd',Math.min(i++,5)*90+'ms');el.classList.add('in');io.unobserve(el);
+ el.addEventListener('animationend',function f(ev){if(ev.target!==el)return;el.classList.remove('rv','in');el.style.removeProperty('--rd');el.style.removeProperty('--rr');el.removeEventListener('animationend',f)})})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(el=>io.observe(el))})();
+</script>
+<script>
+/* floating-pack hero */
+(()=>{const st=document.getElementById('fhstage');if(!st)return;
+/* EMPAQUES FLOTANTES: [archivo, nombre EN, nombre ES, x% escritorio, y% escritorio, ancho, giro°, partículas]
+   archivo -> assets/pk-<archivo>.webp (recorte PNG/WebP transparente del empaque REAL, proporciones reales).
+   partículas: nombre de sprite sólido (usa assets/sp-<nombre>-0/1/2.webp) o un color '#RRGGBB' para salpicadura líquida (yogur, bebidas). */
+const P=[
+ ['p1','Chicha cup','Vasito de Chicha',3,7,'clamp(110px,12.5vw,190px)',-8,'#E8D7B0'],
+ ['p2','ZambaFrost cup','Vasito de ZambaFrost',15,38,'clamp(60px,6vw,96px)',6,'fresa'],
+ ['p3','CrikriCrunch cup','Vasito de CrikriCrunch',4,66,'clamp(92px,10.5vw,160px)',7,'chispa'],
+ ['p4','Cocostcream cup','Vasito de Cocostcream',83,6,'clamp(88px,10vw,150px)',8,'chocolate'],
+ ['p5','Galaglacier cup','Vasito de Galaglacier',80,38,'clamp(60px,6vw,96px)',-6,'chocoblanco'],
+ ['p6','ZambaFrost pint, 16 fl oz','Pinta de ZambaFrost, 16 fl oz',84,68,'clamp(84px,9.5vw,140px)',-7,'#F67AB5']];
+const mob=matchMedia('(max-width:900px)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MP=[[12,6.5],[3,30],[14,80],[74,2.5],[86,29],[77,79]];
+const lang=()=>document.documentElement.lang==='es'?2:1;
+st.innerHTML='<canvas class="fh-fx" aria-hidden="true"></canvas>'+P.map(([k,en,es,x,y,w,r],i)=>{const [mx,my]=mob?MP[i]:[x,y];return `<button type="button" class="fh-pk" data-k="${k}" data-i="${i}" style="left:${mx}%;top:${my}%;--w:${w};--r:${r}deg;--d:${(5.2+i*.55).toFixed(2)}s;--dl:${(-i*1.1).toFixed(1)}s"><img src="assets/pk-${k}.webp" alt="" draggable="false"></button>`}).join('');
+const btns=[...st.querySelectorAll('.fh-pk')];
+const fhPlace=()=>{if(st.dataset.moved)return;const m=(st.clientWidth||innerWidth)<=900;btns.forEach((b,i)=>{const [x,y]=m?MP[i]:[P[i][3],P[i][4]];b.style.left=x+'%';b.style.top=y+'%'})};fhPlace();addEventListener('resize',fhPlace);addEventListener('load',fhPlace);
+const label=()=>btns.forEach(b=>{const n=P[+b.dataset.i][lang()];b.setAttribute('aria-label',n+(lang()===2?': arrástralo o tócalo':': drag it or tap it'))});
+label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+/* sprites for solid pieces; liquids are drawn */
+const SPR={};for(const t of [...new Set(P.map(p=>p[7]).filter(k=>k[0]!=='#'))])SPR[t]=[0,1,2].map(i=>{const im=new Image();im.decoding='async';im.src=`assets/sp-${t}-${i}.webp`;return im});
+const cv=st.querySelector('.fh-fx'),g=cv.getContext('2d');let W=0,H=0;
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};
+new ResizeObserver(fit).observe(cv);fit();
+const R=(a,b)=>a+Math.random()*(b-a),parts=[];let running=false;
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(f>0?v+(255-v)*f:v*(1+f)));return `rgb(${c})`};
+function spawn(kind,x,y,vx,vy,n){const liq=kind[0]==='#';
+ for(let i=0;i<n&&parts.length<160;i++){
+  if(liq){const a=R(-Math.PI*.95,-Math.PI*.05),sp=R(4,11);
+   parts.push({liq:kind,x:x+R(-6,6),y:y+R(-4,4),vx:Math.cos(a)*sp+vx*.25,vy:Math.sin(a)*sp+vy*.15,r:R(3,10),t:0,life:R(48,80)})}
+  else{const flat=true; /* false = piezas pequeñas tipo cubo */
+   parts.push({spr:SPR[kind][Math.random()*3|0],x:x+R(-10,10),y:y+R(-4,4),vx:vx*.25+R(-2.8,2.8),vy:-R(5.5,10)+vy*.15,rot:R(0,6.28),vr:R(-.16,.16),size:flat?R(44,64):R(30,42),t:0,life:R(70,100)})}}
+ if(!running){running=true;requestAnimationFrame(tick)}}
+function drop(p){const sp=Math.hypot(p.vx,p.vy),ang=Math.atan2(p.vy,p.vx),st=Math.min(2.6,1+sp*.11),r=p.r;
+ g.save();g.translate(p.x,p.y);g.rotate(ang);g.scale(st,1/Math.sqrt(st));
+ const gr=g.createRadialGradient(-r*.25,-r*.35,r*.1,0,0,r);gr.addColorStop(0,shade(p.liq,.75));gr.addColorStop(.55,p.liq);gr.addColorStop(1,shade(p.liq,-.18));
+ g.fillStyle=gr;g.beginPath();g.arc(0,0,r,0,6.283);g.fill();g.restore()}
+function tick(){g.clearRect(0,0,W,H);
+ for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t++;p.vy+=p.liq?.42:.38;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;
+  if(p.t>p.life||p.y>H+60){parts.splice(i,1);continue}
+  const fade=Math.min(1,(p.life-p.t)/20);
+  if(p.liq){g.globalAlpha=fade;g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=6;g.shadowOffsetY=3;drop(p);g.globalAlpha=1;continue}
+  p.rot+=p.vr;const pop=Math.min(1,p.t/7),sc=pop<1?pop*1.15:1+Math.max(0,.15-(p.t-7)*.03);
+  g.save();g.globalAlpha=fade;g.translate(p.x,p.y);g.rotate(p.rot);g.scale(sc,sc);
+  g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=10;g.shadowOffsetY=5;
+  if(p.spr.complete&&p.spr.naturalWidth){const h=p.size*p.spr.naturalHeight/p.spr.naturalWidth;g.drawImage(p.spr,-p.size/2,-h/2,p.size,h)}g.restore()}
+ g.shadowColor='transparent';
+ if(parts.length)requestAnimationFrame(tick);else{running=false;g.clearRect(0,0,W,H)}}
+const mouth=b=>{const B=b.getBoundingClientRect(),C=cv.getBoundingClientRect();return[B.left-C.left+B.width/2,B.top-C.top+B.height*.15]};
+const kindOf=b=>P[+b.dataset.i][7];
+let z=6;
+st.addEventListener('pointerdown',e=>{const b=e.target.closest('.fh-pk');if(!b)return;e.preventDefault();b.setPointerCapture(e.pointerId);
+ const S=st.getBoundingClientRect(),B=b.getBoundingClientRect(),ox=e.clientX-B.left,oy=e.clientY-B.top,sx=e.clientX,sy=e.clientY,k=kindOf(b),liq=k[0]==='#';
+ let moved=false,lx=e.clientX,ly=e.clientY,acc=0;b.style.zIndex=++z;
+ if(!still){const [mx,my]=mouth(b);spawn(k,mx,my,0,0,liq?22:6)}
+ const mv=ev=>{const dx=ev.clientX-lx,dy=ev.clientY-ly;lx=ev.clientX;ly=ev.clientY;
+  if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!moved){moved=true;b.classList.add('drag')}
+  acc+=Math.hypot(dx,dy);if(!still&&acc>28){const n=Math.min(liq?6:3,Math.floor(acc/28)*(liq?3:1));acc=0;const [mx,my]=mouth(b);spawn(k,mx,my,dx,dy,n)}
+  const x=Math.max(-B.width*.3,Math.min(S.width-B.width*.7,ev.clientX-S.left-ox)),y=Math.max(-B.height*.2,Math.min(S.height-B.height*.6,ev.clientY-S.top-oy));
+  b.style.left=x/S.width*100+'%';b.style.top=y/S.height*100+'%';st.dataset.moved=1};
+ const up=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);if(moved)b.classList.remove('drag')};
+ b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
+st.addEventListener('keydown',e=>{const b=e.target.closest('.fh-pk');if(b&&!still&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const k=kindOf(b),[mx,my]=mouth(b);spawn(k,mx,my,0,0,k[0]==='#'?22:6)}});
+})();
+</script>
+<script>
+/* Contador de visitas Dr.Graphic: anota una visita en la hoja de Google. ?me=1 marca tus propias visitas. */
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbzsaoDecuzniiqCiU4cJ4zzwRGOtGKlJlD56F7AsUSuL3toPvilgJGCtZh4mkOGVz65rQ/exec',P='pastelato',q=new URLSearchParams(location.search),s=localStorage,me=0,v;
+if(q.get('me')==='1'){s.setItem('drgMe','1')}else if(q.get('me')==='0'){s.removeItem('drgMe')}
+me=s.getItem('drgMe')==='1';
+v=s.getItem('drgVid');if(!v){v=Math.random().toString(36).slice(2,12);s.setItem('drgVid',v)}
+var src=q.get('src')||q.get('utm_source')||'';if(!src&&document.referrer){try{src=new URL(document.referrer).hostname}catch(e){}}
+function go(){var d={page:P,src:src||'directo',lang:document.documentElement.lang||'',dev:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'móvil':(/iPad|Tablet/i.test(navigator.userAgent)?'tableta':'computadora'),w:String(innerWidth),tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),vid:v,me:me?1:0,ev:'abrió'};
+var b=JSON.stringify(d);if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'})))){fetch(U,{method:'POST',mode:'no-cors',body:b,keepalive:true})}}
+if(document.readyState==='complete'){setTimeout(go,300)}else{addEventListener('load',function(){setTimeout(go,300)})}
+}catch(e){}})();
+</script>
+</body>
+</html>

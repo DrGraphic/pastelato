@@ -525,6 +525,11 @@ html.rm .hbg .rays{animation:none}
 #lote .capm{display:none}
 @media(max-width:860px){#lote .capd{display:none}#lote .capm{display:none}#lote .ph img{object-position:50% 38%}}
 @media(max-width:860px){#ld .box{transform:translateY(-9vh)}.wlogo{top:41%}}
+.cvw{position:absolute;inset:0;overflow:hidden;visibility:hidden;pointer-events:none;--c:#fdf4e3;--c2:#ff9cc2}
+.cvw .wl{height:100%}.cvw .wl i{height:126%}
+.cvl{position:absolute;left:50%;top:50%;width:62%;display:grid;justify-items:center;gap:0;filter:drop-shadow(0 4px 5px rgba(51,24,15,.22))}
+.cvl img{width:100%!important;height:auto!important;transform:none!important;object-fit:contain!important}
+.cvl svg{width:74%;height:auto;margin-top:-2%;overflow:visible}.cvl text{font:400 60px var(--disp);fill:#fff;stroke:var(--red);stroke-width:17;stroke-linejoin:round;stroke-linecap:round;paint-order:stroke fill;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -719,7 +724,7 @@ html.rm .hbg .rays{animation:none}
         <p data-en="For supermarkets and independent stores. Write to us — we reply in under 24 hours.">Para supermercados e independientes. Escríbenos: respondemos en menos de 24 horas.</p>
         <ul class="ticks"><li data-en="Active UPC">UPC activo</li><li data-en="FDA approved">Aprobación FDA</li><li data-en="Our own distribution">Distribución propia</li><li data-en="Competitive margins">Márgenes competitivos</li></ul>
       </div>
-      <div class="adf"><img src="img/nevera.webp" alt="Una clienta sonríe mientras toma un vasito Chicha de una nevera llena de gelato Pastelato" width="1920" height="1080" loading="lazy"><video id="cvid" muted loop playsinline preload="none" data-src="video/contacto-loop.mp4" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="adf"><img src="img/nevera.webp" alt="Una clienta sonríe mientras toma un vasito Chicha de una nevera llena de gelato Pastelato" width="1920" height="1080" loading="lazy"><video id="cvid" muted loop playsinline preload="none" data-src="video/contacto-loop.mp4" aria-hidden="true" tabindex="-1"></video><div class="cvw" id="cvw" aria-hidden="true"><div class="wl a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wl b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cvl"><img src="img/logo-hd.webp" alt="" width="919" height="198" loading="lazy"><svg viewBox="0 0 600 96" role="presentation"><text x="300" y="66" text-anchor="middle">Artisan Ice Cream</text></svg></div></div></div>
     </div>
     <div class="cgrid">
       <div class="clist">
@@ -908,9 +913,24 @@ dust($('#icpt'),$('#icpt'),[[255,255,255],[255,255,255],[255,226,150],[255,206,1
 var flvCur=null;const hx=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 if(LITE)$$('.fbg canvas').forEach(c=>{c.width=c.height=0;c.style.display='none'});else $$('.fs').forEach((s,i)=>{const f=FL[i];dust($('.fbg',s),$('.fbg canvas',s),[[255,255,255],[255,255,255],[255,255,255],hx(f.r1),hx(f.r2),[255,236,190]],()=>flvCur===null||i===flvCur||i===flvCur+1,s,.75)});
 /* contact video: loads near the section, plays only while visible; the photo stays as poster */
-(function(){const v=$('#cvid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;let loaded=false;
- v.addEventListener('playing',()=>v.classList.add('on'));
- new IntersectionObserver(es=>{const e=es[0];if(e.isIntersecting){if(!loaded){loaded=true;v.src=v.dataset.src}const p=v.play();if(p&&p.catch)p.catch(()=>{})}else if(loaded)v.pause()},{rootMargin:'300px 0px'}).observe(v);
+(function(){const v=$('#cvid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;let loaded=false,vis=false,busy=false,hold=false,raf=0;
+ const play=()=>{if(hold)return;const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+ /* the drone clip stalls at 8.0-8.44 s of the loop: the site's curtain covers it, shows the van logo, skips the stalled frames and lifts */
+ const w=$('#cvw'),A=$$('.a i',w),B=$$('.b i',w),lg=$('.cvl',w),d=i=>Math.abs(Math.sin(i*7.31+2))*.26,T0=7.12,T1=8.5;
+ const mask=()=>{busy=true;G.timeline({onComplete:()=>{busy=false;w.style.visibility='hidden'}})
+   .set(w,{visibility:'visible'}).set([A,B],{yPercent:-104}).set(lg,{xPercent:-50,yPercent:-50,opacity:0,scale:.6,rotation:-7})
+   .to(A,{yPercent:0,duration:.5,ease:'power2.in',stagger:d},0)
+   .to(B,{yPercent:0,duration:.5,ease:'power2.in',stagger:d},.16)
+   .add(()=>{const sk=v.seekable;if(sk&&sk.length&&sk.end(sk.length-1)>=T1+.5){hold=true;v.pause();try{v.currentTime=T1}catch(e){hold=false;play()}}},.84)
+   .to(lg,{opacity:1,scale:1,rotation:0,duration:.55,ease:'back.out(2)'},.86)
+   .to(lg,{scale:1.05,duration:1.05,ease:'none'},'>')
+   .to(lg,{opacity:0,scale:.82,duration:.26,ease:'power2.in'},'>')
+   .add(()=>{hold=false;if(vis)play()},'>-.05')
+   .to(B,{yPercent:-104,duration:.6,ease:'power2.inOut',stagger:d},'>')
+   .to(A,{yPercent:-104,duration:.6,ease:'power2.inOut',stagger:i=>d(i)+.12},'<')};
+ const tick=()=>{raf=0;if(v.paused)return;const t=v.currentTime;if(!busy&&t>=T0&&t<T0+.6)mask();raf=requestAnimationFrame(tick)};
+ v.addEventListener('playing',()=>{v.classList.add('on');if(!raf)raf=requestAnimationFrame(tick)});
+ new IntersectionObserver(es=>{const e=es[0];vis=e.isIntersecting;if(vis){if(!loaded){loaded=true;v.src=v.dataset.src}play()}else if(loaded)v.pause()},{rootMargin:'300px 0px'}).observe(v);
 })();
 /* click a cup: a few waffle cones with a scoop of that flavor fly out (they fly out and fall off the screen, no floor; capped count) */
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;

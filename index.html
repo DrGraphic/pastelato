@@ -333,7 +333,7 @@ form h3{font-family:var(--disp)!important;font-weight:400!important;font-variati
 #tiendas .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-top:22px}
 #tiendas h2 em,#contacto h2 em{color:var(--red)}
 .storecount{display:flex;align-items:baseline;gap:14px;max-width:340px;font-size:14px}
-.storecount b{flex:none;font:300 italic clamp(54px,6vw,88px)/.9 var(--serif);color:var(--red);font-variation-settings:"SOFT" 100}
+.storecount b{flex:none;font:400 clamp(50px,5.6vw,80px)/.9 var(--disp);color:var(--red);font-variation-settings:normal}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(32px,5vh,56px) 0 34px;align-items:center}
 .tools input{flex:1 1 260px;max-width:380px;font:400 15px var(--sans);padding:12px 18px;border-radius:99px;border:1.5px solid var(--choc);background:#fff;color:var(--choc)}
 .chip{font:500 12.5px/1 var(--sans);padding:10px 14px;border-radius:99px;border:1px solid rgba(51,24,15,.35);background:none;color:inherit;cursor:pointer}
@@ -506,7 +506,7 @@ html.rm .hbg .rays{animation:none}
  #historia .eyebrow{order:1}#historia blockquote{order:2;margin:20px 0 26px}
  #historia .pics{order:3;margin:0 9% 34px}#historia .cols{order:4}
 }
-@media(max-width:860px){#tools .chip{display:none}}
+#tools .chip{display:none}#tools{margin:clamp(20px,3.5vh,36px) 0 0}
 .ctip{position:absolute;left:50%;top:4%;z-index:5;padding:7px 12px 8px;border-radius:99px;background:var(--tb,var(--choc));color:var(--tf,var(--cream));box-shadow:0 3px 0 rgba(51,24,15,.22);font:600 12.5px/1 var(--sans);letter-spacing:.01em;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-70%) scale(.5);transform-origin:50% 130%;transition:opacity .25s,transform .25s}
 .ctip::after{content:"";position:absolute;left:50%;top:100%;margin:-1px 0 0 -6px;border:6px solid transparent;border-top-color:var(--tb,var(--choc));border-bottom-width:0}
 .ctip.on{opacity:1;transform:translate(-50%,-100%) scale(1);transition:opacity .2s;animation:ctipin .9s both,ctipb 1.1s ease-in-out .9s infinite alternate}
@@ -1250,7 +1250,6 @@ function motion(p){
  G.from('#historia .cols>div',{y:50,opacity:0,stagger:.15,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#historia .cols',start:'top 88%'}});
  G.fromTo('#frame .spk i',{scale:0},{scale:1,duration:.5,ease:'back.out(3)',stagger:{each:.012,from:'random'},scrollTrigger:{trigger:'.pics',start:'top 70%'}});
  G.from('#frame',{y:60,rotation:3,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.pics',start:'top 85%'}});
- G.fromTo('.pics .a',{clipPath:'inset(100% 0% 0% 0% round 999px 999px 20px 20px)'},{clipPath:'inset(0% 0% 0% 0% round 999px 999px 20px 20px)',duration:1.4,ease:'power3.inOut',scrollTrigger:{trigger:'.pics',start:'top 78%'}});
  G.from('.fcap',{y:20,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.fcap',start:'top 92%'}});
  G.to('.vals',{xPercent:-4,ease:'none',scrollTrigger:{trigger:'.vals',start:'top bottom',end:'bottom top',scrub:true}});
  /* process */

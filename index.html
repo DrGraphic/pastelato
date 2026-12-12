@@ -157,7 +157,7 @@ form h3{font-family:var(--disp)!important;font-weight:400!important;font-variati
 .mq span{font-style:normal;font-size:clamp(18px,2.4vw,36px);align-self:center;color:var(--yellow);padding-right:clamp(18px,2.4vw,40px)}
 
 /* flavours */
-#flv{position:relative;height:100svh;overflow:hidden;background:var(--blue)}
+#flv{position:relative;height:100svh;height:100lvh;overflow:hidden;background:var(--blue)}
 .fs{position:absolute;inset:0;background:var(--bg);color:var(--fg)}
 .fs .in{position:absolute;inset:0;padding:68px var(--pad) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
 .fs .copy{position:relative;z-index:3;display:grid;gap:22px;justify-items:start}
@@ -181,13 +181,13 @@ form h3{font-family:var(--disp)!important;font-weight:400!important;font-variati
 .dots button[aria-current="true"]{background:currentColor;transform:scale(1.35)}
 @media(max-width:860px){
  .fs .in{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:92px;align-items:start}
- .fs .copy{gap:12px}
+ .fs .copy{gap:12px;justify-items:center;text-align:center}
  .fs h2{font-size:clamp(40px,12vw,64px)}
  .fs .desc{font-size:17px}
  .fs dl{display:none}
  .flogo{width:min(100%,300px)}
- .tex{left:50%;top:54%;width:min(84vw,46svh);margin:calc(min(84vw,46svh) * -.5) 0 0 calc(min(84vw,46svh) * -.5)}
- .fcup{left:50%;top:55%;width:min(62vw,36svh);margin:calc(min(62vw,36svh) * -.45) 0 0 calc(min(62vw,36svh) * -.5)}
+ .tex{left:50%;top:53%;width:min(88vw,48svh);margin:calc(min(88vw,48svh) * -.5) 0 0 calc(min(88vw,48svh) * -.5)}
+ .fcup{left:50%;top:54%;width:min(65vw,37.6svh);margin:calc(min(65vw,37.6svh) * -.45) 0 0 calc(min(65vw,37.6svh) * -.5)}
  .pk{left:0;bottom:3svh;font-size:11.5px;flex-direction:column;align-items:flex-start;gap:4px}.pk img{width:58px}
  .dots{right:8px}
 }
@@ -208,7 +208,7 @@ form h3{font-family:var(--disp)!important;font-weight:400!important;font-variati
 @media(max-width:860px){.tiles{grid-template-columns:1fr 1fr}.tile:last-child{grid-column:1/-1;aspect-ratio:2/1.3}.tile:last-child .cp{width:56%}.tile .lg{height:26px}}
 /* moments, horizontal */
 #momentos{background:var(--choc);color:var(--cream)}
-.hpin{height:100svh;overflow:hidden;display:flex;align-items:center}
+.hpin{height:100svh;height:100lvh;overflow:hidden;display:flex;align-items:center}
 .htrack{display:flex;align-items:center;gap:clamp(22px,3.4vw,56px);padding:68px var(--pad) 0;will-change:transform}
 .htrack>*{flex:none}
 .hintro{width:min(36vw,520px);display:grid;gap:22px}
@@ -277,7 +277,7 @@ form h3{font-family:var(--disp)!important;font-weight:400!important;font-variati
 
 /* photo that opens */
 #lote{height:230vh;background:var(--cream)}
-#lote .st{position:sticky;top:0;height:100svh;overflow:hidden}
+#lote .st{position:sticky;top:0;height:100svh;height:100lvh;overflow:hidden}
 #lote .ph{position:absolute;inset:0;z-index:2;clip-path:inset(24% 31% 24% 31% round 26px)}
 #lote .ph img{width:100%;height:100%;object-fit:cover}
 #lote .l{position:absolute;z-index:1;font:300 clamp(34px,6vw,96px)/1 var(--serif);font-variation-settings:"SOFT" 100;letter-spacing:-.02em}
@@ -402,7 +402,7 @@ footer .tag{font:300 italic clamp(10px,1.1vw,15px)/1.2 var(--serif);margin-top:7
 .social svg{width:18px;height:18px}
 footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:14px;border-top:1px solid rgba(253,244,227,.2);font-size:12px;opacity:.65;text-align:left}
 /* ---------- hero: volumetric light + floating particles ---------- */
-.hbg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hbg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%)}
 .hbg i{position:absolute;display:block}
 .hbg .glow{inset:-4%;background:
  radial-gradient(46% 44% at 50% 66%,rgba(255,255,255,.96) 0,rgba(255,250,236,.72) 30%,rgba(255,240,205,0) 72%),
@@ -459,6 +459,9 @@ html.rm .hbg .rays{animation:none}
 @media(max-width:860px){.ic{--sp:.78;--w:88%}.icst{height:calc(88vw*.88 + 36px)}.ici[data-s="-1"],.ici[data-s="1"]{opacity:.5}.ici .lg{width:50%}
 .facts.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.facts.mini>div{border-radius:18px;padding:10px 12px;flex-wrap:wrap;gap:4px 8px}.facts.mini span{white-space:normal;font-size:12.5px;flex-basis:100%}.facts.mini b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.ici{transition:none}}
+.wv.up{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:calc(var(--dh)*.7);transform:scaleY(-1);pointer-events:none;display:block}
+#historia{position:relative;z-index:2}
+#lote .cap{bottom:calc(var(--dh)*.7 + 10px)}
 </style>
 </head>
 <body>
@@ -568,6 +571,7 @@ html.rm .hbg .rays{animation:none}
 </section>
 
 <section id="historia" data-page="historia" data-tone="light" data-bar="#ffd0df" data-drip style="--bg:var(--rose)">
+  <svg class="wv up" data-seed="7" preserveAspectRatio="none" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--rose) 55%,#fff)"/><path style="fill:var(--rose)"/></svg>
   <div class="grid">
     <div>
       <div class="eyebrow" data-en="Our story">Nuestra historia</div>

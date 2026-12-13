@@ -499,10 +499,12 @@ html.rm .hbg .rays{animation:none}
 @media(prefers-reduced-motion:reduce){.ici{transition:none}}
 .wv.up{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:calc(var(--dh)*.7);transform:scaleY(-1);pointer-events:none;display:block}
 #historia{position:relative;z-index:2}@keyframes texpop{0%{scale:.84}38%{scale:1.1}62%{scale:.955}82%{scale:1.025}100%{scale:1}}.tex.pop{animation:texpop .95s cubic-bezier(.3,.7,.3,1)}@media(prefers-reduced-motion:reduce){.tex.pop{animation:none}}
-#coco{height:calc(56.25vw + var(--dh)*.38);overflow:hidden;background:#dd9ab4}#coco+#tiendas>.wv.up{height:calc(var(--dh)*.48)}
-#coco picture{display:block;width:100%;height:100%}
-#coco img{display:block;position:absolute;left:0;top:calc(var(--dh)*.38);width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 60%;will-change:transform}#coco img{height:calc(100% - var(--dh)*.38)}
-@media(max-width:860px){#coco{height:min(92svh,170vw)}#coco img{top:0;height:100%;object-position:50% 30%;transform-origin:50% 40%}}
+#coco{height:calc(56.25vw + var(--dh)*.38);overflow:hidden;background:#dd9ab4;transition:background-color 1.6s ease}#coco+#tiendas>.wv.up{height:calc(var(--dh)*.48)}
+#coco .cz{position:absolute;left:0;top:calc(var(--dh)*.38);width:100%;height:calc(100% - var(--dh)*.38);transform-origin:50% 60%;will-change:transform}
+#coco .cs{position:absolute;inset:0;display:block;opacity:0;transition:opacity 1.6s ease}#coco .cs.on{opacity:1}
+#coco img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+@media(max-width:860px){#coco{height:min(92svh,170vw)}#coco .cz{top:0;height:100%;transform-origin:50% 40%}#coco img{object-position:50% 30%}}
+@media(prefers-reduced-motion:reduce){#coco,#coco .cs{transition:none}}
 #inicio{position:relative;z-index:2}.wvh{position:relative;z-index:3;height:0}.wvh .wv.up{bottom:-1px}#inicio{background:linear-gradient(#ffd76a 30%,var(--cream) 72%)}#inicio .hbg{-webkit-mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%);mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%)}
 #lote .cap{bottom:calc(var(--dh)*.7 + 10px)}
 :root{--gt:clamp(30px,5vh,56px);--gb:clamp(64px,10vh,100px)}
@@ -744,8 +746,11 @@ addEventListener('resize',fit);addEventListener('load',fit);addEventListener('or
   </div>
 </section>
 
-<section id="coco" data-page="historia" data-tone="light" data-bar="#f6c3cf" aria-label="Pastelato Cocostcream">
-  <picture><source media="(max-width:860px)" srcset="img/coco-v.webp"><img id="cocoimg" src="img/coco-h.webp" alt="Vasito Pastelato Cocostcream bajo el kiosco Pastelato, con barquillas, galletas wafer y coco" width="1672" height="941" loading="lazy"></picture>
+<section id="coco" data-page="historia" data-tone="light" data-bar="#f6c3cf" aria-label="Pastelato Cocostcream y ZambaFrost">
+  <div class="cz" id="cocoz">
+    <picture class="cs on" data-bg="#dd9ab4"><source media="(max-width:860px)" srcset="img/coco-v.webp"><img src="img/coco-h.webp" alt="Vasito Pastelato Cocostcream bajo el kiosco Pastelato, con barquillas, galletas wafer y coco" width="1672" height="941" loading="lazy"></picture>
+    <picture class="cs" data-bg="#85cffd"><source media="(max-width:860px)" srcset="img/zamba-v.webp"><img src="img/zamba-h.webp" alt="Vasito Pastelato ZambaFrost bajo el kiosco Pastelato, con barquillas, galletas wafer y fresas" width="1672" height="941" loading="lazy"></picture>
+  </div>
 </section>
 
 <section id="tiendas" data-page="tiendas" data-tone="light" data-bar="#fff0b8" data-drip style="--bg:#fff0b8">
@@ -1267,7 +1272,7 @@ function motion(p){
    on(window,'pointermove',e=>{if(scrollY>$('#inicio').offsetTop+H())return;qx((e.clientX/innerWidth-.5)*-60*d);qy((e.clientY/H()-.5)*-40*d)})}});
  
  /* cocostcream scene: only the image zooms, slowly, while the section crosses the screen */
- G.fromTo('#cocoimg',{scale:1},{scale:1.08,ease:'none',scrollTrigger:{trigger:'#coco',start:'top bottom',end:'bottom top',scrub:.4}});
+ G.fromTo('#cocoz',{scale:1},{scale:1.08,ease:'none',scrollTrigger:{trigger:'#coco',start:'top bottom',end:'bottom top',scrub:.4}});
  G.from('.tile',{y:70,opacity:0,rotation:i=>(i%2?4:-4),stagger:.08,duration:1,ease:'back.out(1.3)',scrollTrigger:{trigger:'#tiles',start:'top 85%'}});
  }
  /* hanging drips stretch as their section leaves */
@@ -1396,6 +1401,12 @@ function cupFit(){const h=$('#inicio'),cs=$('.cups',h),ac=$('.acts',h);if(!cs||!
  const [ax,ay]=rel(ac),ab=ay+ac.offsetHeight+18,HH=h.offsetHeight;let top=HH;
  $$('.cup',cs).forEach(c=>{const [x,y]=rel(c);if(x<ax+ac.offsetWidth&&x+c.offsetWidth>ax)top=Math.min(top,y)});
  const s=top<ab?Math.max(.5,(HH-ab)/(HH-top)):1;cs.style.transformOrigin='50% 100%';cs.style.scale=s<1?s.toFixed(3):''}
+/* kiosk scenes: simple dissolve loop between the flavors, only while the section is on screen */
+(function(){const sec=$('#coco'),sl=sec?$$('.cs',sec):[];if(sl.length<2)return;let k=0,tm=0,vis=false;
+ const next=()=>{sl[k].classList.remove('on');k=(k+1)%sl.length;sl[k].classList.add('on');sec.style.backgroundColor=sl[k].dataset.bg||''};
+ const run=()=>{clearInterval(tm);if(vis&&!document.hidden)tm=setInterval(next,4600)};
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;run()},{rootMargin:'0px'}).observe(sec);else{vis=true;run()}
+ document.addEventListener('visibilitychange',run)})();
 /* ---------- go ---------- */
 function start(){
  toneEls=$$('[data-tone]');

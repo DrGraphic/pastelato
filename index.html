@@ -40,7 +40,7 @@ section{position:relative}
 
 #wipe{position:fixed;left:0;top:0;width:100%;height:100vh;z-index:130;visibility:hidden;pointer-events:none;overflow:hidden}
 .wl{position:absolute;left:0;top:0;width:100%;display:flex}.wl i{flex:1 0 0;margin-right:-1px;height:122vh;border-radius:0 0 999px 999px;background:var(--c);will-change:transform}.wl.a i{background:var(--c2)}
-.wlogo{position:absolute;left:50%;top:50%;width:min(230px,52vw);height:auto;filter:drop-shadow(0 4px 6px rgba(30,12,6,.25))}
+.wlogo{position:absolute;left:50%;top:50%;width:min(230px,52vw);height:auto;display:grid;justify-items:center;gap:2px;filter:drop-shadow(0 4px 6px rgba(30,12,6,.25))}.wlogo img{width:100%;height:auto;display:block}.wpl{width:56%;--pl-paper:var(--c);--pl-ink:var(--wi,#fdf4e3)}
 /* display face for titles */
 #inicio h1,.fs h2,.h2,#historia blockquote,.steps h3,.reg h3,form h3,#lote .l{font-family:var(--disp);font-weight:400;font-variation-settings:normal;letter-spacing:0;line-height:1.12}
 #inicio h1 em,.h2 em,#historia blockquote em{font-style:normal}
@@ -1165,8 +1165,8 @@ let wiping=false;
 function wipe(color,mid){
  if(RM){mid();return}
  if(wiping)return;wiping=true;const w=$('#wipe'),c=((!color||color==='#fdf4e3')?'#e1252b':color).toLowerCase(),N=innerWidth<700?7:13;
- if(+w.dataset.n!==N){w.dataset.n=N;const cols='<i></i>'.repeat(N);w.innerHTML=`<div class="wl a">${cols}</div><div class="wl b">${cols}</div><img class="wlogo" src="img/logo.webp" alt="">`}
- w.style.setProperty('--c',c);w.style.setProperty('--c2',C2[c]||`color-mix(in srgb,${c} 58%,#fff)`);
+ if(+w.dataset.n!==N){w.dataset.n=N;const cols='<i></i>'.repeat(N);w.innerHTML=`<div class="wl a">${cols}</div><div class="wl b">${cols}</div><div class="wlogo"><div class="wpl"></div><img src="img/logo.webp" alt=""></div>`;try{w._pl=PastelatoLoader.mount($('.wpl',w),{at:.6})}catch(e){w._pl=null}}
+ w.style.setProperty('--c',c);{const h=c.replace('#',''),L=h.length===6?(parseInt(h.slice(0,2),16)*.299+parseInt(h.slice(2,4),16)*.587+parseInt(h.slice(4,6),16)*.114):0;w.style.setProperty('--wi',L>170?'#33180f':'#fdf4e3')}const pt={t:.6};w.style.setProperty('--c2',C2[c]||`color-mix(in srgb,${c} 58%,#fff)`);
  const A=$$('.a i',w),B=$$('.b i',w),lg=$('.wlogo',w),d=i=>Math.abs(Math.sin(i*7.31+c.charCodeAt(2)))*.3;lenis&&lenis.stop();
  G.timeline({onComplete:()=>{wiping=false;w.style.visibility='hidden';lenis&&lenis.start()}})
   .set(w,{visibility:'visible'}).set([A,B],{yPercent:-104}).set(lg,{xPercent:-50,yPercent:-50,opacity:0,scale:.7,rotation:-6})
@@ -1174,7 +1174,8 @@ function wipe(color,mid){
   .to(B,{yPercent:0,duration:.52,ease:'power2.in',stagger:i=>d(i)+.13},0)
   .to(lg,{opacity:1,scale:1,rotation:0,duration:.4,ease:'back.out(2.2)'},'>-.2')
   .add(()=>{lenis&&lenis.start();mid();lenis&&lenis.stop()})
-  .to(lg,{opacity:0,scale:.85,duration:.22,ease:'power2.in'},'+=.22')
+  .to(pt,{t:1.78,duration:1.02,ease:'none',onUpdate:()=>w._pl&&w._pl.draw(pt.t)},'>-.4')
+  .to(lg,{opacity:0,scale:.85,duration:.22,ease:'power2.in'},'>-.12')
   .to(B,{yPercent:-104,duration:.58,ease:'power2.inOut',stagger:d},'<.05')
   .to(A,{yPercent:-104,duration:.58,ease:'power2.inOut',stagger:i=>d(i)+.12},'<')}
 function toY(y,color){

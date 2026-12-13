@@ -482,7 +482,8 @@ html.rm .hbg .rays{animation:none}
 .facts.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.facts.mini>div{border-radius:18px;padding:10px 12px;flex-wrap:wrap;gap:4px 8px}.facts.mini span{white-space:normal;font-size:12.5px;flex-basis:100%}.facts.mini b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.ici{transition:none}}
 .wv.up{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:calc(var(--dh)*.7);transform:scaleY(-1);pointer-events:none;display:block}
-#historia{position:relative;z-index:2}#inicio{position:relative;z-index:2}.wvh{position:relative;z-index:3;height:0}.wvh .wv.up{bottom:-1px}#inicio{background:linear-gradient(#ffd76a 30%,var(--cream) 72%)}#inicio .hbg{-webkit-mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%);mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%)}
+#historia{position:relative;z-index:2}@keyframes texpop{0%{scale:.84}38%{scale:1.1}62%{scale:.955}82%{scale:1.025}100%{scale:1}}.tex.pop{animation:texpop .95s cubic-bezier(.3,.7,.3,1)}@media(prefers-reduced-motion:reduce){.tex.pop{animation:none}}
+#inicio{position:relative;z-index:2}.wvh{position:relative;z-index:3;height:0}.wvh .wv.up{bottom:-1px}#inicio{background:linear-gradient(#ffd76a 30%,var(--cream) 72%)}#inicio .hbg{-webkit-mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%);mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%)}
 #lote .cap{bottom:calc(var(--dh)*.7 + 10px)}
 :root{--gt:clamp(30px,5vh,56px);--gb:clamp(64px,10vh,100px)}
 #idea,#proceso,#tiendas,#contacto{padding-top:calc(var(--dh) + var(--gt))}
@@ -932,7 +933,7 @@ dust($('#hbg'),$('#hpt'),[[255,255,255],[255,255,255],[246,190,84],[255,214,120]
 (function(){const cups=$$('#cups .cup');if(!cups.length)return;const tip=document.createElement('span');tip.className='ctip';tip.setAttribute('aria-hidden','true');let last=-1,tm=0,done=false;
  const touch=matchMedia('(hover:none)').matches,pool=()=>innerWidth<861?[0,1,2]:[0,1,2,3,4];
  const hide=()=>tip.classList.remove('on');
- const step=()=>{if(done)return;hide();tm=setTimeout(()=>{if(done)return;if(!document.hidden&&scrollY<innerHeight*.45&&!$('#ld')){const p=pool();let k;do{k=p[(Math.random()*p.length)|0]}while(k===last&&p.length>1);last=k;
+ const step=()=>{if(done)return;hide();tm=setTimeout(()=>{if(done)return;if(!document.hidden&&Math.abs(scrollY-$('#inicio').offsetTop)<innerHeight*.45&&!$('#ld')){const p=pool();let k;do{k=p[(Math.random()*p.length)|0]}while(k===last&&p.length>1);last=k;
    tip.textContent=touch?(EN?'Tap me!':'¡Tócame!'):(EN?'Click me!':'¡Haz clic!');const TC=[['#2450c8','#fdf4e3'],['#ff9cc2','#33180f'],['#ffd23a','#33180f'],['#5b2f1c','#fdf4e3'],['#e2b84a','#33180f']][k];tip.style.setProperty('--tb',TC[0]);tip.style.setProperty('--tf',TC[1]);cups[k].appendChild(tip);cups.forEach(c=>c.classList.remove('wig'));void cups[k].offsetWidth;cups[k].classList.add('wig');requestAnimationFrame(()=>requestAnimationFrame(()=>tip.classList.add('on')))}
   tm=setTimeout(step,2600)},900)};
  document.addEventListener('click',e=>{if(done||!e.target.closest('.cup,.fcup')||document.body.classList.contains('mnopen'))return;done=true;clearTimeout(tm);hide();setTimeout(()=>tip.isConnected&&tip.parentNode.removeChild(tip),400)},true);
@@ -1264,7 +1265,7 @@ function motion(p){
     .fromTo($('.tex',s),{scale:.55},{scale:1,duration:1,ease:'power2.out'},t)
     .fromTo($$('.copy>*',s),{y:44,opacity:0},{y:0,opacity:1,duration:.45,stagger:.06,ease:'power2.out'},t+.42)});
  tl.to({}, {duration:hold},'>');flvTotal=tl.duration();
- const dots=$$('#dots button');const setDot=k=>{flvCur=k;dots.forEach((b,j)=>b.setAttribute('aria-current',j===k))};setDot(0);
+ const dots=$$('#dots button');const setDot=k=>{if(flvCur!=null&&k!==flvCur){const tx=$('.tex',slides[k]);if(tx){tx.classList.remove('pop');void tx.offsetWidth;tx.classList.add('pop')}}flvCur=k;dots.forEach((b,j)=>b.setAttribute('aria-current',j===k))};setDot(0);
  flvUp=()=>{const tm=tl.time();let k=0;for(let i=1;i<slides.length;i++)if(tm>=hold+(i-1)*(1+hold)+.5)k=i;setDot(k);tone()};
  flvST=ST.create({trigger:'#flv',pin:true,start:'top top',end:()=>'+='+H()*flvTotal*.82,scrub:.6,animation:tl,invalidateOnRefresh:true,anticipatePin:1});
  /* textures keep turning slowly */
@@ -1273,7 +1274,7 @@ function motion(p){
  /* first flavour arrives once, on the inner image, so the cup can never rest away from its circle */
  const c0=G.timeline({paused:true,defaults:{duration:1.1,ease:'power3.out'}})
   .fromTo('#f-chicha .fcup img',{yPercent:-42,rotation:-22},{yPercent:0,rotation:0,clearProps:'transform'},0)
-  .fromTo('#f-chicha .tex',{scale:.6},{scale:1},0);
+  .fromTo('#f-chicha .tex',{scale:.6},{scale:1,duration:1.5,ease:'elastic.out(1,.45)'},0);
  ST.create({trigger:'#sabores',start:'top 60%',once:true,onEnter:()=>c0.play()});
  ST.create({trigger:'#sabores',start:'top top',onEnter:()=>c0.progress()<1&&c0.play(),onEnterBack:()=>c0.progress(1)});
  }

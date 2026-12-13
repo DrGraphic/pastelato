@@ -5,6 +5,22 @@
 <title>Pastelato redesign</title>
 <meta name="claude:search" content="A redesign concept for Pastelato, a Venezuelan artisanal gelato brand made in Miami. One continuous scroll-driven page: floating gelato cups that react to the cursor, a pinned flavor journey where each of the five flavors owns a color that drips down over the previous one, a horizontal gallery of moments, the making process, the brand story, a searchable store finder and a distributor contact form, in Spanish and English.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gelato artesanal venezolano hecho en Miami, en pequeños lotes y con ingredientes 100% naturales. Disponible en Florida y Texas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pastelato">
+<meta property="og:title" content="Pastelato · Gelato artesanal venezolano">
+<meta property="og:description" content="Gelato artesanal venezolano hecho en Miami, en pequeños lotes y con ingredientes 100% naturales. Disponible en Florida y Texas.">
+<meta property="og:url" content="https://drgraphic.github.io/pastelato/">
+<meta property="og:image" content="https://drgraphic.github.io/pastelato/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kiosco Pastelato Artisan Ice Cream con los cinco vasitos de gelato: Chicha, ZambaFrost, CrikriCrunch, Cocostcream y Galaglacier">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pastelato · Gelato artesanal venezolano">
+<meta name="twitter:description" content="Gelato artesanal venezolano hecho en Miami, en pequeños lotes y con ingredientes 100% naturales. Disponible en Florida y Texas.">
+<meta name="twitter:image" content="https://drgraphic.github.io/pastelato/img/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e1252b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff3e2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -601,6 +617,11 @@ function fit(){const bar=document.getElementById('hdr');if(!bar||!pin.clientHeig
  sc.style.width=w+'px';sc.style.maxWidth='none';sc.style.webkitMaskImage=sc.style.maskImage=m;sc.style.webkitMaskComposite='source-in';sc.style.maskComposite='intersect';
  const gap=(H-sc.clientHeight)/2,d=Math.max(0,Math.round(bar.offsetHeight+10-gap-sc.clientHeight*.06));sc.style.translate='0 '+d+'px'}
 new MutationObserver(fit).observe(mn,{attributes:true,attributeFilter:['class']});
+/* depth of field on the front plane: the cups soften as the zoom reaches its closest point (the art does not hold that much zoom) */
+const front=sc.querySelectorAll('img')[4],vap=sc.querySelector('canvas'),rmq=matchMedia('(prefers-reduced-motion: reduce)');let dq=false;
+function dof(){dq=false;if(!front||rmq.matches)return;const p=Math.max(0,Math.min(1,-mn.getBoundingClientRect().top/Math.max(1,mn.offsetHeight-pin.offsetHeight))),k=Math.max(0,Math.min(1,(p-.5)/.42)),e=k*k*(3-2*k),b=e*Math.min(3.4,sc.clientWidth*.0052),f=b>.15?'blur('+b.toFixed(2)+'px)':'none';
+ if(front.style.filter!==f){front.style.filter=f;if(vap)vap.style.filter=f}}
+addEventListener('scroll',()=>{if(!dq){dq=true;requestAnimationFrame(dof)}},{passive:true});
 addEventListener('resize',fit);addEventListener('load',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));document.addEventListener('DOMContentLoaded',fit)})();</script>
 <div class="wvh" aria-hidden="true"><svg class="wv up" data-seed="4" preserveAspectRatio="none" aria-hidden="true"><path style="fill:#ffe9a6"/><path style="fill:#ffd76a"/></svg></div>
 <main>

@@ -512,12 +512,13 @@ html.rm .hbg .rays{animation:none}
 #inicio .cups{inset:0 0 clamp(30px,5vh,48px) 0}
 .dph{position:relative;height:0;pointer-events:none}
 /* contact form: ice-cream cookie frame with chocolate chips, all code */
-.ckf{--t:clamp(16px,2vw,28px);position:relative;padding:var(--t);border-radius:calc(24px + var(--t));border:1.5px solid var(--choc);
+.ckf{--t:clamp(16px,2vw,28px);position:relative;padding:var(--t);border-radius:calc(24px + var(--t));border:1.5px solid #c43a78;
  background:radial-gradient(circle,rgba(168,40,96,.34) 1.3px,transparent 1.9px) 0 0/17px 17px,radial-gradient(circle,rgba(255,226,238,.55) 1.1px,transparent 1.7px) 8px 9px/17px 17px,linear-gradient(170deg,#ffc4da,#ff9cc2 52%,#f277a8);
- box-shadow:inset 0 3px 0 rgba(255,236,244,.8),inset 0 -5px 0 rgba(170,40,98,.4),0 6px 0 var(--choc)}
+ box-shadow:inset 0 3px 0 rgba(255,236,244,.8),inset 0 -5px 0 rgba(170,40,98,.4),0 16px 30px -6px rgba(138,22,76,.5)}
 .ckf form{position:relative;border:0;box-shadow:0 0 0 1.5px rgba(150,34,86,.55),0 2px 0 2px rgba(255,232,242,.6),inset 0 4px 8px rgba(150,34,86,.13)}
 .ckc{position:absolute;inset:0;pointer-events:none}
 .ckc i{position:absolute;display:block;margin:-.5em 0 0 -.5em;width:1em;height:.86em;background:linear-gradient(150deg,#7a4426 0 28%,#4a2414 29% 62%,#33180f 63%);box-shadow:0 2px 0 rgba(88,46,12,.45),inset 0 1px 0 rgba(255,220,180,.28)}
+#heladero{--hl-ink:var(--cream);--hl-paper:#e2528c;margin-bottom:6px}
 #inicio{position:relative;z-index:2}.wvh{position:relative;z-index:3;height:0}.wvh .wv.up{bottom:-1px}#inicio{background:#ffd76a}#inicio .hbg{-webkit-mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%);mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%)}
 #lote .cap{bottom:calc(var(--dh)*.7 + 10px)}
 :root{--gt:clamp(30px,5vh,56px);--gb:clamp(64px,10vh,100px)}
@@ -797,11 +798,12 @@ addEventListener('resize',fit);addEventListener('load',fit);addEventListener('or
   <div class="in">
     <div class="top">
       <div>
+        <div id="heladero" aria-hidden="true"></div>
         <h2 class="h2" style="margin-top:0"><span data-en="Want Pastelato">¿Quieres Pastelato</span> <em data-en="in your store?">en tu tienda?</em></h2>
         <p data-en="For supermarkets and independent stores. Write to us — we reply in under 24 hours.">Para supermercados e independientes. Escríbenos: respondemos en menos de 24 horas.</p>
         <ul class="ticks"><li data-en="Active UPC">UPC activo</li><li data-en="FDA approved">Aprobación FDA</li><li data-en="Our own distribution">Distribución propia</li><li data-en="Competitive margins">Márgenes competitivos</li></ul>
       </div>
-      <div class="adf"><img src="img/nevera.webp" alt="Una clienta sonríe mientras toma un vasito Chicha de una nevera llena de gelato Pastelato" width="1920" height="1080" loading="lazy"><video id="cvid" muted loop playsinline preload="none" data-src="video/contacto-loop.mp4" aria-hidden="true" tabindex="-1"></video><div class="cvw" id="cvw" aria-hidden="true"><div class="wl a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wl b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cvl"><img src="img/logo-hd.webp" alt="" width="919" height="198" loading="lazy"><svg viewBox="0 0 600 96" role="presentation"><text x="300" y="66" text-anchor="middle">Artisan Ice Cream</text></svg></div></div></div>
+      <div class="adf"><img src="img/nevera.webp" alt="Una clienta sonríe mientras toma un vasito Chicha de una nevera llena de gelato Pastelato" width="1920" height="1080" loading="lazy"><video id="cvid" muted loop playsinline preload="none" data-src="video/contacto-loop.mp4" data-src-m="video/contacto-loop-m.mp4" aria-hidden="true" tabindex="-1"></video><div class="cvw" id="cvw" aria-hidden="true"><div class="wl a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wl b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cvl"><img src="img/logo-hd.webp" alt="" width="919" height="198" loading="lazy"><svg viewBox="0 0 600 96" role="presentation"><text x="300" y="66" text-anchor="middle">Artisan Ice Cream</text></svg></div></div></div>
     </div>
     <div class="cgrid">
       <div class="clist">
@@ -847,7 +849,7 @@ addEventListener('resize',fit);addEventListener('load',fit);addEventListener('or
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
-<script src="js/three.min.js"></script>
+<script src="js/pastelato-heladero.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -888,9 +890,11 @@ function dripSVG(color,seed){
 const WAVES=[];let PX=-9999,PY=-9999;
 addEventListener('pointermove',e=>{PX=e.clientX;PY=e.clientY},{passive:true});
 document.addEventListener('pointerleave',()=>{PX=PY=-9999});
+/* only waves near the screen are measured and redrawn each frame */
+const WIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.target.__w)e.target.__w.vis=e.isIntersecting}),{rootMargin:'80px 0px'}):null;
 function initWaves(){
  for(let i=WAVES.length-1;i>=0;i--)if(!WAVES[i].el.isConnected)WAVES.splice(i,1);
- $$('.drip:not([data-w]),.wv:not([data-w])').forEach(el=>{el.setAttribute('data-w','1');const w={el,seed:+el.dataset.seed||1,p:el.querySelectorAll('path'),pts:[],W:0,H:0};WAVES.push(w);drawWave(w,0,true)})}
+ $$('.drip:not([data-w]),.wv:not([data-w])').forEach(el=>{el.setAttribute('data-w','1');const w={el,seed:+el.dataset.seed||1,p:el.querySelectorAll('path'),pts:[],W:0,H:0};el.__w=w;WAVES.push(w);if(WIO)WIO.observe(el);drawWave(w,0,true)})}
 function sizeWave(w){const W=w.el.clientWidth||innerWidth,H=w.el.clientHeight||90;if(W===w.W&&H===w.H)return;w.W=W;w.H=H;w.el.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const n=Math.max(5,Math.round(W/190))+1;w.pts=Array.from({length:n},(_, k)=>({x:k*W/(n-1),o:0,v:0}))}
 function wavePath(ys,pts,W){let d=`M0 0H${W}V${ys[ys.length-1].toFixed(1)}`;
@@ -899,8 +903,10 @@ function wavePath(ys,pts,W){let d=`M0 0H${W}V${ys[ys.length-1].toFixed(1)}`;
   d+=`C${(p1.x+(p2.x-p0.x)/6).toFixed(1)} ${(y1+(y2-y0)/6).toFixed(1)} ${(p2.x-(p3.x-p1.x)/6).toFixed(1)} ${(y2-(y3-y1)/6).toFixed(1)} ${p2.x.toFixed(1)} ${y2.toFixed(1)}`}
  return d+'V0Z'}
 function drawWave(w,t,force){
- if(!w.el.isConnected)return;const r=w.el.getBoundingClientRect();if(!r.width||(!force&&(r.bottom<-40||r.top>innerHeight+40)))return;
- sizeWave(w);const H=w.H,sx=r.width/w.W,sy=r.height/H||1;
+ if(!w.el.isConnected)return;if(w.fix===undefined)w.fix=getComputedStyle(w.el.parentNode).position==='fixed';
+ /* a wave on the fixed bar keeps its box: measure it twice a second, not on every frame */
+ const r=w.fix&&w.r&&!force&&(w.rc=(w.rc||0)+1)%30?w.r:(w.r=w.el.getBoundingClientRect());if(!r.width||(!force&&!w.fix&&(r.bottom<-40||r.top>innerHeight+40)))return;
+ if(force||!w.W)sizeWave(w);const H=w.H,sx=r.width/w.W,sy=r.height/H||1;
  const prox=Math.max(0,1-Math.abs(PY-(r.top+r.height*.5))/(Math.max(r.height,60)*1.7));
  const f=[],bk=[];
  w.pts.forEach((p,k)=>{const dx=(PX-r.left)/sx-p.x,tg=prox*H*.3*Math.exp(-(dx*dx)/(170*170));p.v+=(tg-p.o)*.09;p.v*=.8;p.o+=p.v;
@@ -913,13 +919,13 @@ function drawWave(w,t,force){
 $('#cups').innerHTML=[0,1,2,3,4].map(i=>{const f=FL[i];return `<a class="cup c${i}" href="#sabores" data-go="${i}" data-d="${[1,.7,.7,.45,.45][i]}" aria-label="${f.n}"><i><b><img src="img/cupc-${f.id}.webp" alt="Vasito ${f.n}" width="676" height="610"></b></i></a>`}).join('');
 addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;const n=+(t.dataset.rt||0);if(n>3)return;t.dataset.rt=n+1;const u=t.getAttribute('src');setTimeout(()=>{t.src=u},600*(n+1))},true);
 const LH={chicha:391,zamba:224,crikri:471,coco:197,gala:229},LK={chicha:1.5,zamba:1,crikri:1.9,coco:.9,gala:1};
-$('#mq').innerHTML=(FL.map(f=>`<img src="img/flogo-${f.id}.webp" alt="" width="1400" height="${LH[f.id]}" style="--k:${LK[f.id]};aspect-ratio:1400/${LH[f.id]}"><span>✦</span>`).join('')).repeat(4);
+$('#mq').innerHTML=(FL.map(f=>`<img src="img/flogo-${f.id}.webp" alt="" width="1400" height="${LH[f.id]}" style="--k:${LK[f.id]};aspect-ratio:1400/${LH[f.id]}" loading="lazy" decoding="async"><span>✦</span>`).join('')).repeat(4);
 $('#flv').innerHTML=FL.map((f,i)=>`<article class="fs" id="f-${f.id}" data-tone="${f.tone}" data-bar="${f.bg}" style="--bg:${f.bg};--fg:${f.fg};--r1:${f.r1};--r2:${f.r2};z-index:${i+1}"><div class="fbg" aria-hidden="true"><i class="glow"></i><i class="rays"></i><canvas></canvas></div><div class="in">
- <div class="copy"><h2><img class="flogo" src="img/flogo-${f.id}.webp" alt="${f.n}" width="1400" height="${LH[f.id]}"></h2><p class="desc" data-en="${esc(f.en)}">${esc(f.es)}</p>
+ <div class="copy"><h2><img class="flogo" src="img/flogo-${f.id}.webp" alt="${f.n}" width="1400" height="${LH[f.id]}" loading="lazy" decoding="async"></h2><p class="desc" data-en="${esc(f.en)}">${esc(f.es)}</p>
  <dl><div><dt data-en="Format">Formato</dt><dd data-en="${f.pint?'100 g cup · 16 fl oz pint':'100 g cup'}">${f.pint?'Vasito 100 g · Pinta 16 fl oz':'Vasito 100 g'}</dd></div><div><dt data-en="Made in">Hecho en</dt><dd>Miami, Florida</dd></div></dl>
  <a class="btn cream" href="#tiendas" data-en="Where to buy">Dónde comprar</a></div>
- <div class="stage"><div class="tex"><img src="img/macro-${f.id}.webp" alt="Textura del gelato ${f.n}" ${i?'loading="lazy"':''}></div>
- <a class="fcup" href="#tiendas" data-r="${f.r}"><img src="img/cupc-${f.id}.webp" alt="Vasito ${f.n} de 100 g" width="676" height="610"></a>
+ <div class="stage"><div class="tex"><img src="img/macro-${f.id}.webp" alt="Textura del gelato ${f.n}" loading="lazy" decoding="async"></div>
+ <a class="fcup" href="#tiendas" data-r="${f.r}"><img src="img/cupc-${f.id}.webp" alt="Vasito ${f.n} de 100 g" width="676" height="610" loading="lazy" decoding="async"></a>
  </div>
  </div></article>`).join('')+`<div class="dots" id="dots">${FL.map((f,i)=>`<button aria-label="${f.n}" data-i="${i}"></button>`).join('')}</div>`;
 $('#tiles').innerHTML=FL.map((f,i)=>`<a class="tile" href="#sabores" data-go="${i}" data-cur="${f.n}" style="--bg:${f.bg}" aria-label="${f.n}"><img class="lg" src="img/flogo-${f.id}.webp" alt="" loading="lazy"><img class="cp" src="img/cupc-${f.id}.webp" alt="Vasito ${f.n}" loading="lazy"></a>`).join('');
@@ -966,7 +972,7 @@ dust($('#hbg'),$('#hpt'),[[255,255,255],[255,255,255],[246,190,84],[255,214,120]
 /* flavor screens: same light and dust, in each flavor's colors; only the current and the incoming screen animate */
 /* idea: image-only carousel, three compositions in view, each with its flavor logo at the foot */
 (function(){const IC=['chicha','zamba','crikri','coco','gala'],st=$('#icst'),dt=$('#icdots');if(!st)return;const F=IC.map(id=>FL.find(f=>f.id===id)),N=F.length;let cur=0;
- st.innerHTML=F.map((f,i)=>`<figure class="ici" data-k="${i}"><img class="cmp" src="img/comp-${f.id}.webp" alt="Composición de gelato ${f.n}: el vasito, el vasito abierto y el gelato servido" width="1100" height="1100" draggable="false"><img class="lg" src="img/flogo-${f.id}.webp" alt="${f.n}" width="1400" height="${LH[f.id]}" draggable="false"></figure>`).join('');
+ st.innerHTML=F.map((f,i)=>`<figure class="ici" data-k="${i}"><img class="cmp" src="img/comp-${f.id}.webp" alt="Composición de gelato ${f.n}: el vasito, el vasito abierto y el gelato servido" width="1100" height="1100" draggable="false" loading="lazy" decoding="async"><img class="lg" src="img/flogo-${f.id}.webp" alt="${f.n}" width="1400" height="${LH[f.id]}" draggable="false" loading="lazy" decoding="async"></figure>`).join('');
  dt.innerHTML=F.map((f,i)=>`<button type="button" aria-label="${f.n}" data-k="${i}"></button>`).join('');
  const its=$$('.ici',st),ds=$$('button',dt);
  function show(i){cur=(i%N+N)%N;its.forEach((m,k)=>{let d=((k-cur)%N+N)%N;if(d>N/2)d-=N;m.dataset.s=d;m.style.setProperty('--s',d);m.setAttribute('aria-hidden',Math.abs(d)>1)});ds.forEach((b,k)=>b.setAttribute('aria-current',k===cur))}
@@ -1008,7 +1014,7 @@ if(LITE)$$('.fbg canvas').forEach(c=>{c.width=c.height=0;c.style.display='none'}
    .to(A,{yPercent:-104,duration:.6,ease:'power2.inOut',stagger:i=>d(i)+.12},'<')};
  const tick=()=>{raf=0;if(v.paused)return;const t=v.currentTime;if(!busy&&t>=T0&&t<T0+.6)mask();raf=requestAnimationFrame(tick)};
  v.addEventListener('playing',()=>{v.classList.add('on');if(!raf)raf=requestAnimationFrame(tick)});
- new IntersectionObserver(es=>{const e=es[0];vis=e.isIntersecting;if(vis){if(!loaded){loaded=true;v.src=v.dataset.src}play()}else if(loaded)v.pause()},{rootMargin:'300px 0px'}).observe(v);
+ new IntersectionObserver(es=>{const e=es[0];vis=e.isIntersecting;if(vis){if(!loaded){loaded=true;v.src=(matchMedia('(max-width:860px)').matches&&v.dataset.srcM)||v.dataset.src}play()}else if(loaded)v.pause()},{rootMargin:'300px 0px'}).observe(v);
 })();
 /* click a cup: a few waffle cones with a scoop of that flavor fly out (they fly out and fall off the screen, no floor; capped count) */
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1295,8 +1301,11 @@ function motion(p){
 
  if(true){
  /* marquee driven by scroll speed */
- const mq=$('#mq');let mx=0,dir=-1;const half=()=>mq.scrollWidth/2;
- const mqf=(t,dt)=>{const v=lenis?lenis.velocity:0;if(Math.abs(v)>.5)dir=v>0?-1:1;mx+=dir*(.05*dt+Math.abs(v)*1.1);const hw=half();if(mx<-hw)mx+=hw;if(mx>0)mx-=hw;mq.style.transform=`translate3d(${mx}px,0,0)`};G.ticker.add(mqf);offs.push(()=>G.ticker.remove(mqf));
+ const mq=$('#mq');let mx=0,dir=-1,mhw=0,mvis=!('IntersectionObserver' in window);
+ /* the width is measured once (again on resize or when a logo loads), and the strip only moves while it is on screen */
+ const half=()=>mhw||(mhw=mq.scrollWidth/2);const mre=()=>{mhw=0};addEventListener('resize',mre);mq.addEventListener('load',mre,true);
+ if(!mvis)new IntersectionObserver(es=>{mvis=es[0].isIntersecting},{rootMargin:'200px 0px'}).observe(mq.parentNode||mq);
+ const mqf=(t,dt)=>{if(!mvis)return;const v=lenis?lenis.velocity:0;if(Math.abs(v)>.5)dir=v>0?-1:1;mx+=dir*(.05*dt+Math.abs(v)*1.1);const hw=half();if(mx<-hw)mx+=hw;if(mx>0)mx-=hw;mq.style.transform=`translate3d(${mx}px,0,0)`};G.ticker.add(mqf);offs.push(()=>G.ticker.remove(mqf));
  G.from('.facts>div',{opacity:0,stagger:.1,duration:.9,ease:'power3.out',clearProps:'opacity',scrollTrigger:{trigger:'.facts',start:'top 88%'}});
 
  }
@@ -1380,7 +1389,6 @@ function motion(p){
  G.fromTo('#mapwrap',{clipPath:'inset(12% 8% 12% 8% round 28px)',y:60},{clipPath:'inset(0% 0% 0% 0% round 28px)',y:0,ease:'none',scrollTrigger:{trigger:'#mapwrap',start:'top 95%',end:'top 35%',scrub:.5}});
  G.from('#tiendas .chip',{y:24,opacity:0,stagger:.05,duration:.6,ease:'back.out(1.8)',scrollTrigger:{trigger:'#tools',start:'top 92%'}});
  ST.batch('.reg',{start:'top 92%',once:true,onEnter:b=>G.from(b,{y:70,opacity:0,rotation:i=>i%2?2:-2,stagger:.1,duration:.9,ease:'power3.out',clearProps:'transform,opacity'})});
- G.from('#contacto .eyebrow',{x:-40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#contacto .top',start:'top 82%'}});
  G.from('#contacto .ticks>*',{y:24,opacity:0,stagger:.07,duration:.7,ease:'back.out(1.8)',scrollTrigger:{trigger:'#contacto .ticks',start:'top 92%'}});
  G.fromTo('.adf',{rotation:10,y:90,scale:.86},{rotation:2.5,y:0,scale:1,ease:'none',scrollTrigger:{trigger:'.adf',start:'top 100%',end:'top 45%',scrub:.5}});
  G.from('#ckf',{y:90,opacity:0,rotation:2,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#ckf',start:'top 88%'}});
@@ -1439,9 +1447,14 @@ function chips(){const fr=$('#ckf'),box=fr&&$('.ckc',fr);if(!box)return;const W=
 function start(){
  toneEls=$$('[data-tone]');
  try{if(localStorage.getItem('pl-lang')==='en')setLang(true);else splitMani()}catch(_){splitMani()}
- {const mw=$('#mapwrap'),im=()=>{try{if(!initMap())mw.style.display='none'}catch(e){console.error(e);mw.style.display='none'}};if(LITE&&mw&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();im()}},{rootMargin:'700px 0px'});io.observe(mw)}else im()}
- route(true);window.__ready=true;cupFit();addEventListener('resize',cupFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cupFit);
- if(!RM)G.ticker.add(t=>{for(const w of WAVES)drawWave(w,t)});
+ {const mw=$('#mapwrap'),im=()=>{try{if(!initMap())mw.style.display='none'}catch(e){console.error(e);mw.style.display='none'}};const ld=()=>{if(window.THREE)return im();const sc=document.createElement('script');sc.src='js/three.min.js';sc.onload=im;sc.onerror=()=>{mw.style.display='none'};document.head.appendChild(sc)};
+  if(mw&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();ld()}},{rootMargin:LITE?'900px 0px':'1500px 0px'});io.observe(mw)}else ld()}
+ route(true);window.__ready=true;
+ try{if(window.PastelatoHeladero&&$('#heladero'))PastelatoHeladero.mount($('#heladero'),{height:innerWidth<600?92:128})}catch(e){console.error(e)}
+ 
+ if('IntersectionObserver' in window)[['#idea','900px 0px'],['#sabores','1400px 0px']].forEach(([q,m])=>{const el=$(q);if(!el)return;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();$$('img[loading=lazy]',el).forEach(im=>im.loading='eager')}},{rootMargin:m});io.observe(el)});
+ cupFit();addEventListener('resize',cupFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cupFit);
+ if(!RM)G.ticker.add(t=>{for(const w of WAVES)if(w.vis!==false)drawWave(w,t)});
  intro();
  let w=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-w)<40)return;w=innerWidth;WAVES.forEach(x=>drawWave(x,0,true));if(!RM)ST.refresh()});
 }

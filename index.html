@@ -586,6 +586,10 @@ html.rm .hbg .rays{animation:none}
 
 <pastelato-header id="hv6" data-tone="dark" data-bar="#c34876"></pastelato-header>
 <script src="header/header.js"></script>
+<script>/* keep the kiosk awning clear of the fixed nav bar: nudge the scene down only as much as needed */
+(function(){const h=document.getElementById('hv6'),r=h&&h.shadowRoot;if(!r)return;const sc=r.querySelector('.scene'),pin=r.querySelector('.pin');
+function fit(){const bar=document.getElementById('hdr');if(!bar||!sc.clientHeight)return;const gap=(pin.clientHeight-sc.clientHeight)/2,d=Math.max(0,Math.round(bar.offsetHeight+10-gap-sc.clientHeight*.06));sc.style.translate='0 '+d+'px'}
+addEventListener('resize',fit);addEventListener('load',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));document.addEventListener('DOMContentLoaded',fit)})();</script>
 <main>
 <section id="inicio" data-page="inicio" data-tone="light" data-bar="#ffe08a" data-drip style="--bg:var(--cream)">
   <div class="hbg" id="hbg" aria-hidden="true"><i class="glow"></i><i class="rays"></i><i class="rays b"></i><canvas id="hpt"></canvas></div>

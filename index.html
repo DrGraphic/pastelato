@@ -584,6 +584,8 @@ html.rm .hbg .rays{animation:none}
   <svg class="mwv" id="mwv" aria-hidden="true"><path class="w2"/><path class="w1"/></svg>
 </nav>
 
+<pastelato-header id="hv6" data-tone="dark" data-bar="#c34876"></pastelato-header>
+<script src="header/header.js"></script>
 <main>
 <section id="inicio" data-page="inicio" data-tone="light" data-bar="#ffe08a" data-drip style="--bg:var(--cream)">
   <div class="hbg" id="hbg" aria-hidden="true"><i class="glow"></i><i class="rays"></i><i class="rays b"></i><canvas id="hpt"></canvas></div>
@@ -1335,13 +1337,16 @@ function motion(p){
 function intro(){
  const ld=$('#ld'),ldx=()=>{window.PL&&PL.stop();ld.remove()};if(RM){ldx();return}
  const n={v:0};const home=cur==='inicio';if(!home){G.timeline().to(n,{v:100,duration:1.7,ease:'power1.inOut',onUpdate:()=>$('#ldn').textContent=Math.round(n.v)}).to(ld,{y:()=>-(innerHeight+140),duration:1,ease:'expo.inOut',onComplete:ldx},'+=.1');return}
- G.set('#inicio h1 .ln>span',{yPercent:115});G.set('#inicio .eyebrow,#inicio .txt p,#inicio .acts,.hint',{opacity:0,y:16});G.set('.cup img',{y:()=>-innerHeight*1.1});
+ G.set('#inicio h1 .ln>span',{yPercent:115});G.set('#inicio .eyebrow,#inicio .txt p,#inicio .acts,.hint',{opacity:0,y:16});G.set('.cup img',{y:150,autoAlpha:0});
  G.timeline()
   .to(n,{v:100,duration:2,ease:'power1.inOut',onUpdate:()=>$('#ldn').textContent=Math.round(n.v)})
-  .to(ld,{y:()=>-(innerHeight+140),duration:1,ease:'expo.inOut',onComplete:ldx},'+=.1')
-  .to('#inicio h1 .ln>span',{yPercent:0,duration:1.2,ease:'expo.out',stagger:.1},'-=.45')
+  .to(ld,{y:()=>-(innerHeight+140),duration:1,ease:'expo.inOut',onComplete:ldx},'+=.1');
+ /* the immersive header comes first: the hero plays its entrance when it scrolls into view */
+ const hin=G.timeline({paused:true})
+  .to('#inicio h1 .ln>span',{yPercent:0,duration:1.2,ease:'expo.out',stagger:.1},0)
   .to('#inicio .eyebrow,#inicio .txt p,#inicio .acts,.hint',{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.07},'-=.9')
-  .to('.cup img',{y:0,duration:1.3,ease:'back.out(1.15)',stagger:{each:.09,from:'center'}},'-=1.25');
+  .to('.cup img',{y:0,autoAlpha:1,duration:1.1,ease:'back.out(1.4)',stagger:{each:.09,from:'center'}},'-=1.25');
+ ST.create({trigger:'#inicio',start:'top 62%',once:true,onEnter:()=>hin.play()});
 }
 
 /* ---------- go ---------- */

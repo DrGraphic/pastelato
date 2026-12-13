@@ -513,9 +513,9 @@ html.rm .hbg .rays{animation:none}
 .dph{position:relative;height:0;pointer-events:none}
 /* contact form: ice-cream cookie frame with chocolate chips, all code */
 .ckf{--t:clamp(16px,2vw,28px);position:relative;padding:var(--t);border-radius:calc(24px + var(--t));border:1.5px solid var(--choc);
- background:radial-gradient(circle,rgba(134,78,26,.42) 1.3px,transparent 1.9px) 0 0/17px 17px,radial-gradient(circle,rgba(255,236,196,.5) 1.1px,transparent 1.7px) 8px 9px/17px 17px,linear-gradient(170deg,#efc284,#d9a05b 55%,#c98b45);
- box-shadow:inset 0 3px 0 rgba(255,238,200,.75),inset 0 -5px 0 rgba(128,72,22,.42),0 6px 0 var(--choc)}
-.ckf form{position:relative;border:0;box-shadow:0 0 0 1.5px rgba(112,62,18,.6),0 2px 0 2px rgba(255,238,200,.55),inset 0 4px 8px rgba(112,62,18,.16)}
+ background:radial-gradient(circle,rgba(168,40,96,.34) 1.3px,transparent 1.9px) 0 0/17px 17px,radial-gradient(circle,rgba(255,226,238,.55) 1.1px,transparent 1.7px) 8px 9px/17px 17px,linear-gradient(170deg,#ffc4da,#ff9cc2 52%,#f277a8);
+ box-shadow:inset 0 3px 0 rgba(255,236,244,.8),inset 0 -5px 0 rgba(170,40,98,.4),0 6px 0 var(--choc)}
+.ckf form{position:relative;border:0;box-shadow:0 0 0 1.5px rgba(150,34,86,.55),0 2px 0 2px rgba(255,232,242,.6),inset 0 4px 8px rgba(150,34,86,.13)}
 .ckc{position:absolute;inset:0;pointer-events:none}
 .ckc i{position:absolute;display:block;margin:-.5em 0 0 -.5em;width:1em;height:.86em;background:linear-gradient(150deg,#7a4426 0 28%,#4a2414 29% 62%,#33180f 63%);box-shadow:0 2px 0 rgba(88,46,12,.45),inset 0 1px 0 rgba(255,220,180,.28)}
 #inicio{position:relative;z-index:2}.wvh{position:relative;z-index:3;height:0}.wvh .wv.up{bottom:-1px}#inicio{background:#ffd76a}#inicio .hbg{-webkit-mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%);mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%)}
@@ -811,7 +811,7 @@ addEventListener('resize',fit);addEventListener('load',fit);addEventListener('or
         <a href="mailto:jdaza@pastelato.com"><small data-en="Distribution">Distribución</small><strong>jdaza@pastelato.com</strong></a>
         <a href="https://www.instagram.com/pastelatomiami/"><small>Instagram</small><strong>@pastelatomiami</strong></a>
       </div>
-      <div class="ckf" id="ckf"><div class="ckc" aria-hidden="true"></div>
+      <div class="ckf" id="ckf">
       <form id="form" novalidate>
         <h3 data-en="Write to us">Escríbenos</h3>
         <div class="seg" role="radiogroup">
@@ -1440,7 +1440,7 @@ function start(){
  toneEls=$$('[data-tone]');
  try{if(localStorage.getItem('pl-lang')==='en')setLang(true);else splitMani()}catch(_){splitMani()}
  {const mw=$('#mapwrap'),im=()=>{try{if(!initMap())mw.style.display='none'}catch(e){console.error(e);mw.style.display='none'}};if(LITE&&mw&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();im()}},{rootMargin:'700px 0px'});io.observe(mw)}else im()}
- route(true);window.__ready=true;cupFit();addEventListener('resize',cupFit);chips();if(window.ResizeObserver)new ResizeObserver(chips).observe($('#ckf'));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cupFit);
+ route(true);window.__ready=true;cupFit();addEventListener('resize',cupFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cupFit);
  if(!RM)G.ticker.add(t=>{for(const w of WAVES)drawWave(w,t)});
  intro();
  let w=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-w)<40)return;w=innerWidth;WAVES.forEach(x=>drawWave(x,0,true));if(!RM)ST.refresh()});

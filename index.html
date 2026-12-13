@@ -443,7 +443,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 .hbg canvas{position:absolute;inset:0;width:100%;height:100%}
 html.rm .hbg .rays{animation:none}
 @media(prefers-reduced-motion:reduce){.hbg .rays{animation:none}.hbg .glow{transition:none}}
-.fbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fbg{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
 .fbg i{position:absolute;display:block}
 .fbg .glow{inset:-4%;background:
  radial-gradient(40% 56% at 71% 52%,rgba(255,255,255,.5) 0,rgba(255,255,255,.2) 45%,rgba(255,255,255,0) 74%),
@@ -483,10 +483,10 @@ html.rm .hbg .rays{animation:none}
 @media(prefers-reduced-motion:reduce){.ici{transition:none}}
 .wv.up{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:calc(var(--dh)*.7);transform:scaleY(-1);pointer-events:none;display:block}
 #historia{position:relative;z-index:2}@keyframes texpop{0%{scale:.84}38%{scale:1.1}62%{scale:.955}82%{scale:1.025}100%{scale:1}}.tex.pop{animation:texpop .95s cubic-bezier(.3,.7,.3,1)}@media(prefers-reduced-motion:reduce){.tex.pop{animation:none}}
-#coco{height:min(84vh,56.25vw);overflow:hidden;background:#f3b9c4}
+#coco{height:min(94vh,calc(56.25vw + var(--dh)*.38));overflow:hidden;background:#dd9ab4}
 #coco picture{display:block;width:100%;height:100%}
-#coco img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 62%;will-change:transform}
-@media(max-width:860px){#coco{height:min(92svh,170vw)}#coco img{transform-origin:50% 58%}}
+#coco img{display:block;position:absolute;left:0;top:calc(var(--dh)*.38);width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 26%;will-change:transform}
+@media(max-width:860px){#coco{height:min(92svh,170vw)}#coco img{top:0;object-position:50% 30%;transform-origin:50% 22%}}
 #inicio{position:relative;z-index:2}.wvh{position:relative;z-index:3;height:0}.wvh .wv.up{bottom:-1px}#inicio{background:linear-gradient(#ffd76a 30%,var(--cream) 72%)}#inicio .hbg{-webkit-mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%);mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%)}
 #lote .cap{bottom:calc(var(--dh)*.7 + 10px)}
 :root{--gt:clamp(30px,5vh,56px);--gb:clamp(64px,10vh,100px)}
@@ -736,12 +736,12 @@ addEventListener('resize',fit);addEventListener('load',fit);addEventListener('or
       <div class="storecount"><b id="scount">0</b><span data-en="stores listed today across Florida and Texas, plus national chains.">tiendas listadas hoy en Florida y Texas, más cadenas nacionales.</span></div>
     </div>
     <div class="mapwrap" id="mapwrap">
-      <div id="map" data-lenis-prevent-wheel role="img" aria-label="Mapa 3D de Florida y Texas con las ciudades donde hay tiendas"></div>
+      <div id="map" role="img" aria-label="Mapa 3D de Florida y Texas con las ciudades donde hay tiendas"></div>
       <span class="maplb" id="lb-fl">Florida</span><span class="maplb" id="lb-tx">Texas</span>
       <div class="maptip" id="maptip"></div>
-      <div class="maphint eyebrow"><span class="hd" data-en="Scroll over the map to zoom · drag to turn · click a pin">Rueda sobre el mapa para acercar · arrastra para girar · haz clic en un punto</span><span class="hm" data-en="Pinch to zoom · drag to move · tap a pin">Pellizca para acercar · arrastra para mover · toca un punto</span></div>
+      <div class="maphint eyebrow"><span class="hd" data-en="Use + and − to zoom · drag to turn · click a pin">Usa + y − para acercar · arrastra para girar · haz clic en un punto</span><span class="hm" data-en="Pinch to zoom · drag to move · tap a pin">Pellizca para acercar · arrastra para mover · toca un punto</span></div>
       <div class="mapzoom"><button type="button" id="mzi" aria-label="Acercar el mapa">+</button><button type="button" id="mzo" aria-label="Alejar el mapa">&minus;</button><button type="button" id="mzr" aria-label="Restablecer la posición del mapa" title="Restablecer"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900"/><path d="M4 4.500V9h4.500"/></svg></button></div>
-      <div class="mapmsg" id="mapmsg" role="status" aria-live="polite"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.500-4.500M11 8v6M8 11h6"/></svg><span class="hd" data-en="Use the mouse wheel over the map to zoom in and out">Usa la rueda del mouse sobre el mapa para acercar y alejar</span><span class="hm" data-en="Pinch with two fingers to zoom, then drag to move">Pellizca con dos dedos para acercar y arrastra para mover</span></div>
+      <div class="mapmsg" id="mapmsg" role="status" aria-live="polite"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.500-4.500M11 8v6M8 11h6"/></svg><span class="hd" data-en="Use the + and − buttons to zoom in and out">Usa los botones + y − para acercar y alejar</span><span class="hm" data-en="Pinch with two fingers to zoom, then drag to move">Pellizca con dos dedos para acercar y arrastra para mover</span></div>
       <aside class="mappanel" id="mappanel" aria-live="polite" hidden>
         <button type="button" class="mpx" id="mpx" aria-label="Cerrar">×</button>
         <small id="mpr"></small><h3 id="mpc"></h3><p id="mpn"></p>
@@ -1104,8 +1104,6 @@ function initMap(){
  /* two-finger pinch on phones needs both touches to stay with the map */
  box.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
  ['gesturestart','gesturechange'].forEach(n=>box.addEventListener(n,e=>e.preventDefault()));
- /* desktop: the wheel zooms only while the pointer is over the map; at either limit the page scrolls again */
- box.addEventListener('wheel',e=>{const out=e.deltaY>0;if((out&&zt<=1.001)||(!out&&zt>=ZMAX-.001))return;e.preventDefault();e.stopPropagation();setPtr(e);setZoom(zt*Math.exp(-e.deltaY*.0016),ptr.x,ptr.y)},{passive:false});
  $('#mzr').addEventListener('click',e=>{setZoom(1);px=0;pz=0;ry=0;rx=0;if(typeof closeP==='function')closeP();const g=e.currentTarget.firstElementChild;g.classList.remove('spin');void g.getBoundingClientRect();g.classList.add('spin')});
  bzi.addEventListener('click',()=>setZoom(zt*1.5,.42,.05));bzo.addEventListener('click',()=>setZoom(zt/1.5<1.2?1:zt/1.5,.42,.05));setZoom(1);
  if(window.IntersectionObserver){let shown=0;new IntersectionObserver(es=>{if(es[0].isIntersecting&&shown<2){shown++;showMsg()}},{threshold:.6}).observe(box)}
@@ -1248,7 +1246,7 @@ function motion(p){
    on(window,'pointermove',e=>{if(scrollY>$('#inicio').offsetTop+H())return;qx((e.clientX/innerWidth-.5)*-60*d);qy((e.clientY/H()-.5)*-40*d)})}});
  
  /* cocostcream scene: only the image zooms, slowly, while the section crosses the screen */
- G.fromTo('#cocoimg',{scale:1},{scale:1.24,ease:'none',scrollTrigger:{trigger:'#coco',start:'top bottom',end:'bottom top',scrub:.4}});
+ G.fromTo('#cocoimg',{scale:1},{scale:1.13,ease:'none',scrollTrigger:{trigger:'#coco',start:'top bottom',end:'bottom top',scrub:.4}});
  G.from('.tile',{y:70,opacity:0,rotation:i=>(i%2?4:-4),stagger:.08,duration:1,ease:'back.out(1.3)',scrollTrigger:{trigger:'#tiles',start:'top 85%'}});
  }
  /* hanging drips stretch as their section leaves */

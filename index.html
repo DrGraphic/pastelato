@@ -21,7 +21,10 @@
 <meta name="twitter:title" content="Pastelato · Gelato artesanal venezolano">
 <meta name="twitter:description" content="Gelato artesanal venezolano hecho en Miami, en pequeños lotes y con ingredientes 100% naturales. Disponible en Florida y Texas.">
 <meta name="twitter:image" content="https://drgraphic.github.io/pastelato/img/og.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e1252b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff3e2'/%3E%3C/svg%3E">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,50..100;1,9..144,300..500,50..100&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -505,6 +508,8 @@ html.rm .hbg .rays{animation:none}
 #coco img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 @media(max-width:860px){#coco{height:min(92svh,170vw)}#coco .cz{top:0;height:100%;transform-origin:50% 40%}#coco img{object-position:50% 30%}}
 @media(prefers-reduced-motion:reduce){#coco,#coco .cs{transition:none}}
+#inicio .cups{inset:0 0 clamp(30px,5vh,48px) 0}
+.dph{position:relative;height:0;pointer-events:none}
 #inicio{position:relative;z-index:2}.wvh{position:relative;z-index:3;height:0}.wvh .wv.up{bottom:-1px}#inicio{background:linear-gradient(#ffd76a 30%,var(--cream) 72%)}#inicio .hbg{-webkit-mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%);mask-image:linear-gradient(transparent 0,#000 20%,#000 74%,transparent 99%)}
 #lote .cap{bottom:calc(var(--dh)*.7 + 10px)}
 :root{--gt:clamp(30px,5vh,56px);--gb:clamp(64px,10vh,100px)}
@@ -1045,8 +1050,10 @@ var pcGo=null,pcShow=null,pcStop=null;
 })();
 
 function buildDrips(){
- $$('.drip').forEach(d=>d.remove());
- $$('[data-drip]').forEach((s,i)=>{s.style.zIndex=30-i;s.insertAdjacentHTML('beforeend',dripSVG(getComputedStyle(s).getPropertyValue('--bg').trim()||'#fdf4e3',i+3))});
+ $$('.drip').forEach(d=>d.remove());$$('.dph').forEach(d=>d.remove());
+ $$('[data-drip]').forEach((s,i)=>{s.style.zIndex=30-i;s.insertAdjacentHTML('beforeend',dripSVG(getComputedStyle(s).getPropertyValue('--bg').trim()||'#fdf4e3',i+3));
+  /* sections that clip sideways: iOS Safari also cuts what hangs below them, so their wave lives in its own layer */
+  if(getComputedStyle(s).overflowX==='clip'){const h=document.createElement('div');h.className='dph';h.setAttribute('aria-hidden','true');h.style.zIndex=30-i;s.after(h);h.appendChild(s.lastElementChild)}});
  $$('.fs').forEach((s,i)=>{if(i&&!RM)s.insertAdjacentHTML('beforeend',dripSVG(FL[i].bg,i+11))});
  if(!RM&&$('#ld'))$('#ld').insertAdjacentHTML('beforeend',dripSVG('#e1252b',29));
  initWaves();
@@ -1276,7 +1283,7 @@ function motion(p){
  G.from('.tile',{y:70,opacity:0,rotation:i=>(i%2?4:-4),stagger:.08,duration:1,ease:'back.out(1.3)',scrollTrigger:{trigger:'#tiles',start:'top 85%'}});
  }
  /* hanging drips stretch as their section leaves */
- $$('[data-page].on[data-drip]>.drip').forEach(d=>G.fromTo(d,{scaleY:.45},{scaleY:1,ease:'none',scrollTrigger:{trigger:d.parentNode,start:'bottom bottom',end:'bottom 60%',scrub:true}}));
+ $$('[data-page].on[data-drip]>.drip,.dph>.drip').forEach(d=>G.fromTo(d,{scaleY:.45},{scaleY:1,ease:'none',scrollTrigger:{trigger:d.parentNode.classList.contains('dph')?d.parentNode.previousElementSibling:d.parentNode,start:'bottom bottom',end:'bottom 60%',scrub:true}}));
 
  if(true){
  /* marquee driven by scroll speed */
@@ -1398,8 +1405,11 @@ function intro(){
 /* hero cups never sit on the call to action: on short windows the whole group shrinks toward the floor */
 function cupFit(){const h=$('#inicio'),cs=$('.cups',h),ac=$('.acts',h);if(!cs||!ac)return;
  const rel=el=>{let y=0,x=0;while(el&&el!==h){y+=el.offsetTop;x+=el.offsetLeft;el=el.offsetParent}return [x,y]};
+ const ph=innerWidth<=860,mh0=h.style.minHeight;if(ph)h.style.minHeight='';
  const [ax,ay]=rel(ac),ab=ay+ac.offsetHeight+18,HH=h.offsetHeight;let top=HH;
  $$('.cup',cs).forEach(c=>{const [x,y]=rel(c);if(x<ax+ac.offsetWidth&&x+c.offsetWidth>ax)top=Math.min(top,y)});
+ /* phone: the hero grows so the cups keep their size under the buttons; desktop: the group shrinks */
+ if(ph){cs.style.scale='';const mh=top<ab?(HH+ab-top)+'px':'';h.style.minHeight=mh;if(mh!==mh0){try{ST.refresh()}catch(e){}}return}
  const s=top<ab?Math.max(.5,(HH-ab)/(HH-top)):1;cs.style.transformOrigin='50% 100%';cs.style.scale=s<1?s.toFixed(3):''}
 /* kiosk scenes: simple dissolve loop between the flavors, only while the section is on screen */
 (function(){const sec=$('#coco'),sl=sec?$$('.cs',sec):[];if(sl.length<2)return;let k=0,tm=0,vis=false;

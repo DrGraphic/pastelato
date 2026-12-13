@@ -482,7 +482,7 @@ html.rm .hbg .rays{animation:none}
 .facts.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.facts.mini>div{border-radius:18px;padding:10px 12px;flex-wrap:wrap;gap:4px 8px}.facts.mini span{white-space:normal;font-size:12.5px;flex-basis:100%}.facts.mini b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.ici{transition:none}}
 .wv.up{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:calc(var(--dh)*.7);transform:scaleY(-1);pointer-events:none;display:block}
-#historia{position:relative;z-index:2}
+#historia{position:relative;z-index:2}#inicio{position:relative;z-index:2}
 #lote .cap{bottom:calc(var(--dh)*.7 + 10px)}
 :root{--gt:clamp(30px,5vh,56px);--gb:clamp(64px,10vh,100px)}
 #idea,#proceso,#tiendas,#contacto{padding-top:calc(var(--dh) + var(--gt))}
@@ -588,10 +588,18 @@ html.rm .hbg .rays{animation:none}
 <script src="header/header.js"></script>
 <script>/* keep the kiosk awning clear of the fixed nav bar: nudge the scene down only as much as needed */
 (function(){const h=document.getElementById('hv6'),r=h&&h.shadowRoot;if(!r)return;const sc=r.querySelector('.scene'),pin=r.querySelector('.pin');
-function fit(){const bar=document.getElementById('hdr');if(!bar||!sc.clientHeight)return;const gap=(pin.clientHeight-sc.clientHeight)/2,d=Math.max(0,Math.round(bar.offsetHeight+10-gap-sc.clientHeight*.06));sc.style.translate='0 '+d+'px'}
+const mn=r.querySelector('main');
+function fit(){const bar=document.getElementById('hdr');if(!bar||!pin.clientHeight)return;
+ /* fill the viewport width (no side strips); past the safe crop the edges melt into the blurred backdrop */
+ const W=pin.clientWidth,H=pin.clientHeight,v=mn.classList.contains('vertical'),ar=v?9/16:16/9,w=Math.round(Math.min(Math.max(W,H*ar),H*(v?.79:2))),side=w<W-2,
+  sm='linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)',vm='linear-gradient(transparent,#000 4%,#000 94%,transparent)',m=v?(side?vm+','+sm:vm):(side?sm:'none');
+ sc.style.width=w+'px';sc.style.maxWidth='none';sc.style.webkitMaskImage=sc.style.maskImage=m;sc.style.webkitMaskComposite='source-in';sc.style.maskComposite='intersect';
+ const gap=(H-sc.clientHeight)/2,d=Math.max(0,Math.round(bar.offsetHeight+10-gap-sc.clientHeight*.06));sc.style.translate='0 '+d+'px'}
+new MutationObserver(fit).observe(mn,{attributes:true,attributeFilter:['class']});
 addEventListener('resize',fit);addEventListener('load',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));document.addEventListener('DOMContentLoaded',fit)})();</script>
 <main>
 <section id="inicio" data-page="inicio" data-tone="light" data-bar="#ffe08a" data-drip style="--bg:var(--cream)">
+  <svg class="wv up" data-seed="4" preserveAspectRatio="none" aria-hidden="true"><path style="fill:#ffe9a6"/><path style="fill:#ffd76a"/></svg>
   <div class="hbg" id="hbg" aria-hidden="true"><i class="glow"></i><i class="rays"></i><i class="rays b"></i><canvas id="hpt"></canvas></div>
   <div class="txt">
     <div class="eyebrow" data-en="Artisanal Venezuelan gelato · Miami">Gelato artesanal venezolano · Miami</div>

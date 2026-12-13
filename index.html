@@ -1166,7 +1166,7 @@ function wipe(color,mid){
  if(RM){mid();return}
  if(wiping)return;wiping=true;const w=$('#wipe'),c=((!color||color==='#fdf4e3')?'#e1252b':color).toLowerCase(),N=innerWidth<700?7:13;
  if(+w.dataset.n!==N){w.dataset.n=N;const cols='<i></i>'.repeat(N);w.innerHTML=`<div class="wl a">${cols}</div><div class="wl b">${cols}</div><div class="wlogo"><div class="wpl"></div><img src="img/logo.webp" alt=""></div>`;try{w._pl=PastelatoLoader.mount($('.wpl',w),{at:.6})}catch(e){w._pl=null}}
- w.style.setProperty('--c',c);{const h=c.replace('#',''),L=h.length===6?(parseInt(h.slice(0,2),16)*.299+parseInt(h.slice(2,4),16)*.587+parseInt(h.slice(4,6),16)*.114):0;w.style.setProperty('--wi',L>170?'#33180f':'#fdf4e3')}const pt={t:.6};w.style.setProperty('--c2',C2[c]||`color-mix(in srgb,${c} 58%,#fff)`);
+ w.style.setProperty('--c',c);{const h=c.replace('#',''),L=h.length===6?(parseInt(h.slice(0,2),16)*.299+parseInt(h.slice(2,4),16)*.587+parseInt(h.slice(4,6),16)*.114):0;w.style.setProperty('--wi',L>170?'#e1252b':'#fdf4e3')}const pt={t:.6};w.style.setProperty('--c2',C2[c]||`color-mix(in srgb,${c} 58%,#fff)`);
  const A=$$('.a i',w),B=$$('.b i',w),lg=$('.wlogo',w),d=i=>Math.abs(Math.sin(i*7.31+c.charCodeAt(2)))*.3;lenis&&lenis.stop();
  G.timeline({onComplete:()=>{wiping=false;w.style.visibility='hidden';lenis&&lenis.start()}})
   .set(w,{visibility:'visible'}).set([A,B],{yPercent:-104}).set(lg,{xPercent:-50,yPercent:-50,opacity:0,scale:.7,rotation:-6})

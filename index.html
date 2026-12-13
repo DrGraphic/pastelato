@@ -1450,7 +1450,12 @@ function start(){
  {const mw=$('#mapwrap'),im=()=>{try{if(!initMap())mw.style.display='none'}catch(e){console.error(e);mw.style.display='none'}};const ld=()=>{if(window.THREE)return im();const sc=document.createElement('script');sc.src='js/three.min.js';sc.onload=im;sc.onerror=()=>{mw.style.display='none'};document.head.appendChild(sc)};
   if(mw&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();ld()}},{rootMargin:LITE?'900px 0px':'1500px 0px'});io.observe(mw)}else ld()}
  route(true);window.__ready=true;
- try{if(window.PastelatoHeladero&&$('#heladero'))PastelatoHeladero.mount($('#heladero'),{height:innerWidth<600?92:128})}catch(e){console.error(e)}
+ try{const hb=$('#heladero'),h2=hb&&hb.parentNode.querySelector('.h2');if(window.PastelatoHeladero&&hb&&h2){let hl=null,hw=0,hh=0;
+  /* the vendor's track is exactly as wide as the widest line of the title, so he turns at the title's edges */
+  const hfit=()=>{const rg=document.createRange();rg.selectNodeContents(h2);const l=h2.getBoundingClientRect().left;let w=0;for(const r of rg.getClientRects())w=Math.max(w,r.right-l);
+   w=Math.round(Math.min(Math.max(w,200),hb.parentNode.clientWidth));const h=innerWidth<600?92:128;if(Math.abs(w-hw)<2&&h===hh)return;hw=w;hh=h;hb.style.width=w+'px';if(hl)hl.stop();hl=PastelatoHeladero.mount(hb,{height:h})};
+  hfit();let ht=0;addEventListener('resize',()=>{clearTimeout(ht);ht=setTimeout(hfit,200)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hfit);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#lang'))setTimeout(hfit,60)})}}catch(e){console.error(e)}
  
  if('IntersectionObserver' in window)[['#idea','900px 0px'],['#sabores','1400px 0px']].forEach(([q,m])=>{const el=$(q);if(!el)return;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();$$('img[loading=lazy]',el).forEach(im=>im.loading='eager')}},{rootMargin:m});io.observe(el)});
  cupFit();addEventListener('resize',cupFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cupFit);
